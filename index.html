@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0D1420">
+<meta name="description" content="Docturn — пространство для хранения и организации документов">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Docturn — Мои документы</title>
+<style>
+:root{--red:#df3935;--red2:#c92f2b;--ink:#191b1f;--muted:#777c84;--line:#e8e9eb;--paper:#fafaf9;--soft:#f1f2f2;--white:#fff;--green:#287a58;--shadow:0 12px 40px #17191d0d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:#fff;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;z-index:5}.brand{font-size:25px;font-weight:850;letter-spacing:-1.3px;padding:0 12px 29px}.brand i{display:inline-block;width:8px;height:8px;background:var(--red);border-radius:50%;margin-left:2px}.nav-label{font-size:10px;color:#a0a3a8;font-weight:800;letter-spacing:1.4px;padding:12px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:10px;color:#666d75;display:flex;gap:12px;align-items:center;font-weight:600}.nav button.active,.nav button:hover{background:#fff0ef;color:var(--red)}.ico{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:19px;line-height:1}.ico svg{width:21px;height:21px;display:block;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}.side-bottom{margin-top:auto}.user-mini{display:flex;align-items:center;gap:10px;padding:14px 10px;border-top:1px solid var(--line);margin-top:15px;cursor:pointer;border-radius:10px}.user-mini:hover{background:#fff7f6}.avatar{width:34px;height:34px;border-radius:50%;background:#fff0ef;color:var(--red);display:grid;place-items:center;font-weight:800}.user-mini small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.main{margin-left:248px;padding:0 38px 50px;max-width:1600px}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}.crumb{font-size:13px;color:var(--muted)}.top-actions{display:flex;align-items:center;gap:10px}.search{width:min(300px,35vw);position:relative;display:flex;align-items:center}.search input{width:100%;min-width:0;padding:11px 42px 11px 37px;border:1px solid var(--line);border-radius:999px;background:#fff;outline:none}.search-submit{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:var(--soft);color:var(--red);font-size:19px;line-height:1}.search-submit:hover{background:#ffe4e2}.search-submit{display:grid;place-items:center;padding:0}.search-submit svg{width:19px;height:19px;display:block;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.search input::-webkit-search-cancel-button{cursor:pointer}.search span{position:absolute;left:14px;top:10px;color:#9a9da2}.btn{border:1px solid var(--red);background:var(--red);color:white;padding:11px 17px;border-radius:999px;font-weight:700}.btn:hover{background:var(--red2)}.btn.secondary{background:white;color:var(--ink);border-color:var(--line)}.btn.small{padding:8px 12px;font-size:12px}.content{padding:34px 0}.heading-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:25px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--red);font-weight:800;text-transform:uppercase}.heading h1{font-size:34px;letter-spacing:-1.6px;margin:8px 0 6px}.sub{color:var(--muted);margin:0;line-height:1.6}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;cursor:pointer;transition:border-color .18s,transform .18s}.stat:hover,.stat:focus-visible{border-color:var(--red);transform:translateY(-2px);outline:none}.stat-top{color:var(--muted);font-size:12px}.stat-num{font-size:29px;font-weight:800;letter-spacing:-1px;margin-top:10px}.stat-foot{font-size:11px;color:#9a9da2;margin-top:4px}.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}.section-title h2{font-size:17px;margin:0;letter-spacing:-.4px}.folders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.folder{border:1px solid var(--line);background:#fff;border-radius:14px;padding:17px;text-align:left;transition:.15s}.folder:hover,.doc:hover{border-color:#efaaa7;transform:translateY(-1px)}.folder-card{position:relative;min-width:0}.folder-open{width:100%;min-height:112px}.folder-delete{position:absolute;right:8px;top:8px;border:0;background:#fff0ef;color:var(--red);border-radius:8px;width:28px;height:28px;font-size:18px;line-height:1}.folder-delete:hover{background:#ffd9d6}.reminders-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:16px}.reminders-layout .panel{min-height:260px}.nav button{min-width:0}.nav button span:last-child{min-width:0}.folder-icon{font-size:22px;margin-bottom:13px}.folder b{display:block;font-size:13px}.folder small{color:var(--muted);display:block;margin-top:5px}.doc-list{display:grid;gap:9px}.doc{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px;transition:.15s;min-width:0}.file-icon{width:39px;height:43px;border-radius:9px;background:#fff0ef;color:var(--red);display:grid;place-items:center;font-size:10px;font-weight:900;flex:none}.doc-info{min-width:0;flex:1}.doc-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.doc-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.doc-date{font-size:11px;color:var(--muted);white-space:nowrap}.doc-actions{display:flex;gap:5px}.icon-btn{border:0;background:transparent;color:#81858c;border-radius:8px;padding:7px}.icon-btn:hover{background:var(--soft);color:var(--red)}.empty{border:1px dashed #d8dade;border-radius:15px;padding:38px 20px;text-align:center;color:var(--muted);background:#fff}.empty strong{display:block;color:var(--ink);margin:8px 0}.empty .btn{margin-top:13px}.page{display:none}.page.active{display:block}.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.panel h3{margin:0 0 15px;font-size:15px}.reminder{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.reminder:last-child{border:0}.date-box{background:#fff0ef;color:var(--red);border-radius:10px;padding:8px 10px;text-align:center;min-width:48px;font-weight:800}.date-box small{display:block;font-size:9px}.reminder-info{flex:1}.reminder-info b{font-size:12px}.reminder-info small{display:block;color:var(--muted);margin-top:4px}.tag{font-size:10px;padding:5px 8px;border-radius:99px;background:#f2f3f3;color:#777}.tag.soon{background:#fff4e5;color:#9b6818}.form-grid{display:grid;gap:13px}.field label{display:block;font-size:11px;font-weight:750;color:#555;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid #dedfe1;border-radius:10px;padding:12px;background:white;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #df39351a}.field textarea{min-height:90px;resize:vertical}.modal-back{display:none;position:fixed;inset:0;background:#17191d66;z-index:20;align-items:center;justify-content:center;padding:16px}.modal-back.open{display:flex}.modal{width:min(520px,100%);background:#fff;border-radius:19px;padding:24px;box-shadow:0 24px 80px #0003;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal-head h2{font-size:20px;margin:0}.close{border:0;background:var(--soft);border-radius:50%;width:31px;height:31px}.confirm-copy{font-size:14px;line-height:1.65;color:#555b63;white-space:pre-line}.confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}.btn.danger{background:var(--red);border-color:var(--red);color:#fff}.btn.danger:hover{background:var(--red2)}.toast{position:fixed;bottom:22px;right:22px;background:#202329;color:#fff;padding:12px 17px;border-radius:11px;z-index:30;box-shadow:var(--shadow);display:none}.toast.show{display:block}.hint{font-size:11px;color:var(--muted);line-height:1.55}.template-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.template{border:1px solid var(--line);border-radius:13px;padding:16px;background:white}.template b{display:block;margin:8px 0}.template p{color:var(--muted);font-size:12px;line-height:1.5}
+/* Refined layout */
+.nav-label{padding:13px 10px 12px;line-height:1.5;letter-spacing:1.25px;white-space:nowrap}
+.nav{gap:7px}.nav button{min-height:43px;padding:11px 13px}
+.search span{display:none}.search input{padding-left:16px}
+.top-actions{gap:12px;flex:1;width:100%}.topbar{padding:0 2px}.topbar .search{width:100%;max-width:none}
+.profile-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px;align-items:start}
+.profile-panel,.storage-panel{min-height:270px}
+.profile-card-head{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.profile-card-head h3{margin:0 0 4px}.profile-card-head .hint{margin:0}
+.profile-avatar{width:54px;height:54px;font-size:20px}
+.profile-panel .btn{margin-top:5px;justify-self:start;min-width:180px}
+.upcoming-panel{padding:8px 18px;min-height:80px}
+.reminder.nearest{background:#fff7f6;margin:0 -18px;padding:13px 18px;border-bottom-color:#f6d0ce;border-left:3px solid var(--red)}
+.reminder.nearest .date-box{background:var(--red);color:#fff}
+.reminder.nearest .reminder-info b{color:var(--red2)}
+.reminder.overdue .date-box{background:#b42318;color:#fff}
+.reminder.overdue .reminder-info b{color:#b42318}
+.reminder-status{font-size:10px;font-weight:750;color:var(--red);white-space:nowrap}
+.home-reminder-empty{padding:18px 4px;color:var(--muted);font-size:13px}
+@media(max-width:900px){.profile-layout{grid-template-columns:1fr}}
+
+.mobile-head{display:none}
+@media(max-width:900px){.sidebar{width:210px}.main{margin-left:210px;padding:0 23px}.folders{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.reminders-layout{grid-template-columns:1fr}}@media(max-width:650px){.sidebar{inset:auto 0 0;width:100%;height:67px;padding:5px 8px;border-right:0;border-top:1px solid var(--line);display:block}.brand,.nav-label,.side-bottom{display:none}.nav{height:100%;display:flex;justify-content:space-around;align-items:center}.nav button{flex:1 1 0;min-width:0;justify-content:center;flex-direction:column;gap:2px;padding:7px 1px;font-size:9px;white-space:nowrap}.nav button[data-page="reminders"]{font-size:9px}.nav button[data-page="reminders"] .ico{width:19px;height:19px}.nav button[data-page="reminders"] .ico svg{width:18px;height:18px}.nav button .ico{line-height:1}.ico{width:23px;height:23px;font-size:19px}.ico svg{width:22px;height:22px}.main{margin:0;padding:0 16px 90px}.topbar{height:62px}.crumb{display:none}.search{width:100%;max-width:none}.top-actions{width:100%}.top-actions .btn{padding:10px 13px;font-size:11px}.content{padding:25px 0}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:29px}.stats{gap:8px}.stat{padding:12px}.stat-num{font-size:23px}.stat-top{font-size:10px}.stat-foot{font-size:9px}.folders{gap:8px}.folder{padding:13px}.two-col{grid-template-columns:1fr}.doc-date{display:none}.doc-actions .icon-btn{padding:5px}.template-grid{grid-template-columns:1fr}}
+
+/* In-app update notice */
+.update-banner{display:none;position:sticky;top:8px;z-index:40;margin:10px auto 0;max-width:720px;padding:12px 14px;background:#202329;color:#fff;border-radius:13px;box-shadow:0 8px 28px #0002;align-items:center;justify-content:space-between;gap:12px}
+.update-banner.show{display:flex}.update-banner p{margin:0;font-size:13px;line-height:1.4}.update-banner button{flex:none;border:0;border-radius:999px;padding:9px 14px;background:var(--red);color:#fff;font-weight:750}
+@media(max-width:600px){.update-banner{margin:8px 12px;padding:10px 12px}.update-banner p{font-size:12px}}
+
+/* Docturn — Dark graphite / ice blue theme */
+:root{
+  color-scheme:dark;
+  --red:#79AFFF;
+  --red2:#9BC2FF;
+  --ink:#F2F5FA;
+  --muted:#A3B0C2;
+  --line:#2A3A50;
+  --paper:#0D1420;
+  --soft:#202D40;
+  --white:#172436;
+  --green:#63C99A;
+  --shadow:0 14px 42px #0006;
+}
+body{background:var(--paper);color:var(--ink)}
+.sidebar{background:#111C2B;border-color:var(--line)}
+.brand{color:#F5F8FF}
+.brand i{background:var(--red)}
+.nav-label{color:#8292A8}
+.nav button{color:#AAB7C8}
+.nav button.active,.nav button:hover{background:#21334B;color:var(--red)}
+.user-mini{border-color:var(--line)}
+.user-mini:hover{background:#1A2A3E}
+.avatar{background:#233B5A;color:#A9CBFF}
+.topbar{border-color:var(--line)}
+.crumb,.sub,.stat-top,.doc-date,.doc-info small,.folder small,
+.reminder-info small,.hint,.template p{color:var(--muted)}
+.search input,.field input,.field select,.field textarea,
+#categoryFilter{background:#111D2D!important;color:var(--ink)!important;border-color:var(--line)!important}
+.search input::placeholder,.field input::placeholder,.field textarea::placeholder{color:#77879D}
+.search input:focus,.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--red)!important;box-shadow:0 0 0 3px #79AFFF24
+}
+.search-submit{background:#243954;color:#A9CBFF}
+.search-submit:hover{background:#304B6C}
+.btn{background:var(--red);border-color:var(--red);color:#0D1726}
+.btn:hover{background:var(--red2);border-color:var(--red2)}
+.btn.secondary{background:#1A293C;color:#EAF1FC;border-color:#35465D}
+.btn.secondary:hover{background:#243750;border-color:#506783}
+.stat,.folder,.doc,.panel,.template,.modal,.empty{
+  background:#152235;border-color:var(--line);color:var(--ink)
+}
+.stat:hover,.stat:focus-visible{border-color:var(--red)}
+.folder:hover,.doc:hover{border-color:#5477A2}
+.folder-delete{background:#26364B;color:#A9CBFF}
+.folder-delete:hover{background:#344B68}
+.file-icon{background:#263B57;color:#A9CBFF}
+.icon-btn{color:#9EADC1}
+.icon-btn:hover{background:#25364C;color:var(--red)}
+.empty{border-color:#3A4C64;color:var(--muted)}
+.empty strong{color:var(--ink)}
+.date-box{background:#263B57;color:#A9CBFF}
+.tag{background:#263448;color:#B5C1D0}
+.tag.soon{background:#493B27;color:#F0C47A}
+.reminder{border-color:var(--line)}
+.reminder.nearest{background:#1D3048;border-bottom-color:#385474}
+.reminder.nearest .date-box{background:var(--red);color:#102039}
+.reminder.nearest .reminder-info b,.reminder.nearest .reminder-status{color:#A9CBFF}
+.reminder.overdue .date-box{background:#713B42;color:#FFD8DB}
+.reminder.overdue .reminder-info b{color:#FF9DA5}
+.field label{color:#C4CEDB}
+.modal-back{background:#050A12C9}
+.modal{box-shadow:0 24px 80px #0009}
+.close{background:#26364B;color:#EAF1FC}
+.confirm-copy{color:#C2CDDA}
+.toast,.update-banner{background:#26364B;color:#F4F7FC}
+.update-banner button{background:var(--red);color:#102039}
+.profile-panel,.storage-panel{background:#152235}
+.home-reminder-empty{color:var(--muted)}
+.reminder-status{color:#A9CBFF}
+.folder-icon{filter:saturate(.75)}
+/* Keep native controls readable in the dark interface */
+select option{background:#172436;color:#F2F5FA}
+input,textarea,select{accent-color:#79AFFF}
+::selection{background:#79AFFF55;color:#fff}
+@media(prefers-reduced-motion:no-preference){
+  .btn,.nav button,.stat,.folder,.doc,.icon-btn{transition:background-color .18s,border-color .18s,color .18s,transform .18s}
+}
+
+
+/* Mobile empty state: keep the sentence together and center the upload action */
+.empty-copy{display:block;max-width:100%;line-height:1.45}
+.empty #emptyUpload{display:block;width:max-content;max-width:100%;margin:14px auto 0}
+@media(max-width:650px){
+  .empty{padding:32px 14px}
+  .empty-copy{font-size:clamp(15px,3.4vw,20px);text-align:center;max-width:100%;margin:0 auto}
+  .empty #emptyUpload{margin:14px auto 0;padding:10px 18px;font-size:14px}
+}
+
+</style>
+</head>
+<body>
+<div class="update-banner" id="updateBanner" role="status" aria-live="polite"><p>Доступна новая версия Docturn.</p><button type="button" id="applyUpdate">Обновить</button></div>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">Docturn<i></i></div>
+ <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>Главная</button>
+  <button data-page="documents"><span class="ico">▤</span>Документы</button>
+  <button data-page="reminders"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>Напоминания</button>
+  <button data-page="templates"><span class="ico">▧</span>Шаблоны</button>
+  <button data-page="settings"><span class="ico">◉</span>Мой профиль</button>
+ </nav>
+ <div class="side-bottom"><div class="user-mini" data-page="settings" role="button" tabindex="0" title="Открыть мой профиль"><div class="avatar" id="sideAvatar">D</div><div><b id="sideName">Мой профиль</b><small>Личное пространство</small></div></div></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="top-actions"><form class="search" id="searchForm" role="search"><input id="globalSearch" type="search" placeholder="Поиск документов..." autocomplete="off" aria-label="Поиск документов"><button class="search-submit" type="submit" aria-label="Найти документы" title="Найти"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.3 15.3 4.5 4.5"></path></svg></button></form></div></header>
+ <section class="content page active" id="page-home">
+  <div class="heading"><div><div class="eyebrow">Ваше пространство</div><h1>Добро пожаловать<span id="welcomeName"></span>.</h1><p class="sub">Все важные документы и сроки - в одном месте.</p></div><button class="btn" id="uploadHome">＋ Загрузить документ</button></div>
+  <div class="stats"><div class="stat" role="button" tabindex="0" data-goto="documents" aria-label="Открыть все документы"><div class="stat-top">Всего документов</div><div class="stat-num" id="statDocs">0</div><div class="stat-foot">В вашем хранилище</div></div><div class="stat" role="button" tabindex="0" data-goto="documents" aria-label="Открыть папки"><div class="stat-top">Папки</div><div class="stat-num" id="statFolders">4</div><div class="stat-foot">Для организации файлов</div></div><div class="stat" role="button" tabindex="0" data-goto="reminders" aria-label="Открыть напоминания"><div class="stat-top">Ближайшие напоминания</div><div class="stat-num" id="statReminders">0</div><div class="stat-foot">Не пропустите важные даты</div></div></div>
+  <div class="section-title"><h2>Быстрый доступ</h2><button class="btn secondary small" data-goto="documents">Все документы →</button></div>
+  <div class="folders" id="homeFolders"></div>
+  <div class="section-title"><h2>Ближайшие напоминания</h2><button class="btn secondary small" data-goto="reminders">Все напоминания →</button></div><div class="panel upcoming-panel" id="homeReminders"></div><div class="section-title"><h2>Недавно добавленные</h2></div><div class="doc-list" id="recentDocs"></div>
+ </section>
+ <section class="content page" id="page-documents">
+  <div class="heading"><div><div class="eyebrow">Хранилище</div><h1>Мои документы</h1><p class="sub">Загружайте, сортируйте и находите нужные файлы.</p></div><button class="btn" id="uploadDocs">＋ Добавить документ</button></div>
+  <div class="section-title"><h2>Категории</h2><button class="btn secondary small" id="newFolder">＋ Новая папка</button></div>
+  <div class="folders" id="allFolders"></div>
+  <div class="section-title"><h2 id="docListTitle">Все файлы</h2><select id="categoryFilter" style="max-width:190px;padding:9px;border:1px solid var(--line);border-radius:9px;background:white"><option value="all">Все категории</option></select></div>
+  <div class="doc-list" id="allDocs"></div>
+ </section>
+ <section class="content page" id="page-reminders">
+  <div class="heading"><div><div class="eyebrow">Контроль сроков</div><h1>Напоминания</h1><p class="sub">Следите за важными датами и сроками действия документов.</p></div><div class="heading-actions"><button class="btn secondary" id="enableNotifications">Включить уведомления</button><button class="btn" id="newReminder">＋ Создать напоминание</button></div></div>
+  <div class="reminders-layout"><div class="panel"><h3>Предстоящие события</h3><div id="reminderList"></div></div><div class="panel"><h3>Как это работает</h3><p class="sub">Добавьте название события и дату. Docturn покажет ближайшие сроки в вашем рабочем пространстве.</p></div></div>
+ </section>
+ <section class="content page" id="page-templates">
+  <div class="heading"><div><div class="eyebrow">Экономьте время</div><h1>Шаблоны</h1><p class="sub">Заготовки для часто используемых документов.</p></div></div>
+  <div class="template-grid">
+   <div class="template"><div class="file-icon">DOC</div><b>Заявление</b><p>Базовая заготовка заявления с полями для заполнения.</p><button class="btn secondary small" data-template="Заявление">Создать файл</button></div>
+   <div class="template"><div class="file-icon">DOC</div><b>Договор</b><p>Черновик структуры договора для дальнейшего редактирования.</p><button class="btn secondary small" data-template="Договор">Создать файл</button></div>
+   <div class="template"><div class="file-icon">TXT</div><b>Деловое письмо</b><p>Простая структура официального письма.</p><button class="btn secondary small" data-template="Деловое письмо">Создать файл</button></div>
+   <div class="template"><div class="file-icon">TXT</div><b>Своя заготовка</b><p>Добавьте собственный шаблон в хранилище.</p><button class="btn secondary small" id="customTemplate">Добавить свой</button></div>
+  </div>
+ </section>
+ <section class="content page" id="page-settings">
+  <div class="heading"><div><div class="eyebrow">Личное пространство</div><h1>Мой профиль</h1><p class="sub">Ваши данные и настройки хранения в Docturn.</p></div></div>
+  <div class="profile-layout"><div class="panel profile-panel"><div class="profile-card-head"><div class="avatar profile-avatar" id="profileAvatar">D</div><div><h3>Личные данные</h3><p class="hint">Изменения сохраняются на этом устройстве</p></div></div><form id="profileForm" class="form-grid"><div class="field"><label>Ваше имя</label><input id="profileName" placeholder="Например, Нарек"></div><div class="field"><label>Email</label><input id="profileEmail" type="email" placeholder="name@example.com"></div><button class="btn">Сохранить профиль</button></form></div><div class="panel storage-panel"><h3>Хранение данных</h3><p class="sub">Файлы этой демонстрационной версии сохраняются локально в браузере на текущем устройстве.</p><p class="hint">Не загружайте сюда настоящие паспорта, банковские документы или другие конфиденциальные файлы. Для публичного запуска сначала необходимо подключить сервер, авторизацию, шифрование и резервное копирование.</p><button class="btn secondary small" id="exportData">Экспорт списка документов</button></div></div>
+ </section>
+</main>
+</div>
+<div class="modal-back" id="modalBack"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Добавить документ</h2><button class="close" id="modalClose">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DB='docturn-local-v1', STORE='documents';
+let db, docs=[], reminders=[], folders=['Личные документы','Договоры','Финансы','Работа'], currentFilter='all';
+const $=id=>document.getElementById(id);
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE);}
+function saveDoc(d){return new Promise((res,rej)=>{const r=tx('readwrite').put(d);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+function deleteDoc(id){return new Promise((res,rej)=>{const r=tx('readwrite').delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+function getDocs(){return new Promise((res,rej)=>{const r=tx().getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600);}
+function fmtDate(d){return new Date(d).toLocaleDateString('ru-RU',{day:'2-digit',month:'short',year:'numeric'});}
+function ext(name){return (name.split('.').pop()||'FILE').slice(0,4).toUpperCase();}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalBack').classList.add('open');}
+function closeModal(){$('modalBack').classList.remove('open');}
+function confirmDialog(title,message,confirmText='Удалить'){
+ return new Promise(resolve=>{
+  openModal(title,`<div class="confirm-copy">${escapeHTML(message)}</div><div class="confirm-actions"><button type="button" class="btn secondary" id="confirmCancel">Отмена</button><button type="button" class="btn danger" id="confirmAccept">${escapeHTML(confirmText)}</button></div>`);
+  const finish=value=>{closeModal();resolve(value);};
+  $('confirmCancel').onclick=()=>finish(false);$('confirmAccept').onclick=()=>finish(true);
+ });
+}
+function navigate(page,preserveScroll=false){const y=window.scrollY;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if($('crumb'))$('crumb').textContent=({home:'Главная',documents:'Документы',reminders:'Напоминания',templates:'Шаблоны',settings:'Мой профиль'})[page];if(page==='documents')renderDocs();if(page==='reminders')renderReminders();if(preserveScroll)requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'auto'}));else window.scrollTo({top:0,behavior:'auto'});}
+function folderCard(name){const count=docs.filter(d=>d.category===name).length;return `<div class="folder-card"><button class="folder folder-open" data-folder="${escapeHTML(name)}"><div class="folder-icon">📁</div><b>${escapeHTML(name)}</b><small>${count} файлов</small></button><button class="folder-delete" type="button" data-delete-folder="${escapeHTML(name)}" aria-label="Удалить категорию ${escapeHTML(name)}" title="Удалить категорию">×</button></div>`;}
+function docRow(d){return `<div class="doc"><div class="file-icon">${ext(d.name)}</div><div class="doc-info"><b>${escapeHTML(d.name)}</b><small>${escapeHTML(d.category)} · ${fmtDate(d.added)}</small></div><div class="doc-date">${(d.size/1024).toFixed(d.size<1024?2:0)} KB</div><div class="doc-actions"><button class="icon-btn" title="Скачать" data-download="${d.id}">↓</button><button class="icon-btn" title="Удалить" data-delete="${d.id}">×</button></div></div>`;}
+function renderHome(){ $('statDocs').textContent=docs.length;$('statFolders').textContent=folders.length;$('statReminders').textContent=reminders.filter(r=>new Date(r.date)>=new Date(new Date().toDateString())).length;$('homeFolders').innerHTML=folders.slice(0,4).map(folderCard).join('');$('recentDocs').innerHTML=docs.length?docs.slice().sort((a,b)=>b.added-a.added).slice(0,4).map(docRow).join(''):`<div class="empty">📂<strong>Пока нет документов</strong><span class="empty-copy">Загрузите первый файл, чтобы начать работу.</span><button class="btn small" id="emptyUpload">Загрузить документ</button></div>`;const n=localStorage.getItem('docturnName')||'';$('welcomeName').textContent=n?', '+escapeHTML(n):'';renderHomeReminders();}
+function renderDocs(){const y=window.scrollY;$('allFolders').innerHTML=folders.map(folderCard).join('');$('categoryFilter').innerHTML='<option value="all">Все категории</option>'+folders.map(f=>`<option value="${escapeHTML(f)}">${escapeHTML(f)}</option>`).join('');$('categoryFilter').value=folders.includes(currentFilter)?currentFilter:'all';if(!folders.includes(currentFilter))currentFilter='all';const found=filteredDocs();$('allDocs').innerHTML=found.length?found.map(docRow).join(''):`<div class="empty">📄<strong>Документы не найдены</strong>Добавьте файл или измените параметры поиска.</div>`;requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'auto'}));}
+function normalizeSearch(value){return String(value||'').toLocaleLowerCase('ru').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();}
+function filteredDocs(){const q=normalizeSearch($('globalSearch').value);return docs.filter(d=>(currentFilter==='all'||d.category===currentFilter)&&(!q||[d.name,d.category,d.description||''].some(v=>normalizeSearch(v).includes(q))));}
+function runSearch(){const q=$('globalSearch').value.trim();if(q){currentFilter='all';if(!$('page-documents').classList.contains('active'))navigate('documents');else renderDocs();}else if($('page-documents').classList.contains('active'))renderDocs();}
+function uploadDialog(){openModal('Загрузить документ',`<form id="uploadForm" class="form-grid"><div class="field"><label>Выберите файл</label><input id="fileInput" type="file" required></div><div class="field"><label>Папка</label><select id="fileCategory">${folders.map(f=>`<option>${escapeHTML(f)}</option>`).join('')}</select></div><div class="field"><label>Описание (необязательно)</label><textarea id="fileDesc" placeholder="Краткое описание документа"></textarea></div><p class="hint">Файл останется в локальном хранилище этого браузера.</p><button class="btn">Сохранить документ</button></form>`);$('uploadForm').onsubmit=async e=>{e.preventDefault();const f=$('fileInput').files[0];if(!f)return;await saveDoc({id:crypto.randomUUID(),name:f.name,category:$('fileCategory').value,size:f.size,type:f.type,added:Date.now(),description:$('fileDesc').value,blob:f});docs=await getDocs();closeModal();renderAll();toast('Документ добавлен');};}
+function reminderMarkup(r,index){const dt=new Date(r.date+'T00:00:00');const today=new Date();today.setHours(0,0,0,0);const date=new Date(r.date+'T00:00:00');const overdue=date<today;const nearest=!overdue&&index<3;return `<div class="reminder ${overdue?'overdue':nearest?'nearest':''}"><div class="date-box">${dt.getDate()}<small>${dt.toLocaleDateString('ru-RU',{month:'short'}).toUpperCase()}</small></div><div class="reminder-info"><b>${escapeHTML(r.title)}</b><small>${fmtDate(r.date)}${r.note?' · '+escapeHTML(r.note):''}</small></div>${overdue?'<span class="reminder-status">Просрочено</span>':nearest?'<span class="reminder-status">Скоро</span>':''}<button class="icon-btn" data-reminder-delete="${r.id}" title="Удалить напоминание">×</button></div>`;}
+function sortedReminders(){return reminders.slice().sort((a,b)=>a.date.localeCompare(b.date));}
+function renderHomeReminders(){const today=new Date();today.setHours(0,0,0,0);const list=sortedReminders().filter(r=>new Date(r.date+'T00:00:00')>=today).slice(0,3);$('homeReminders').innerHTML=list.length?list.map((r,i)=>reminderMarkup(r,i)).join(''):'<div class="home-reminder-empty">Нет ближайших напоминаний. Добавьте важную дату, чтобы ничего не пропустить.</div>';}
+function renderReminders(){const list=sortedReminders();$('reminderList').innerHTML=list.length?list.map((r,i)=>reminderMarkup(r,i)).join(''):`<div class="empty">◷<strong>Напоминаний пока нет</strong>Добавьте важную дату, чтобы не забыть о ней.</div>`;}
+function localDateKey(date){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');return `${y}-${m}-${d}`;}
+function daysUntilReminder(dateText){const today=new Date();today.setHours(0,0,0,0);const target=new Date(dateText+'T00:00:00');return Math.round((target-today)/86400000);}
+async function ensureNotificationPermission(){if(window.AndroidDocturn){try{if(AndroidDocturn.hasNotificationPermission())return true;AndroidDocturn.requestNotificationPermission();return false;}catch(e){return false;}}if(!('Notification' in window))return false;if(Notification.permission==='granted')return true;if(Notification.permission==='denied')return false;try{return await Notification.requestPermission()==='granted';}catch(e){return false;}}
+async function notifyUpcomingReminders(){if(!('Notification' in window)||Notification.permission!=='granted')return;const sent=JSON.parse(localStorage.getItem('docturnReminderNotices')||'{}');let changed=false;for(const r of reminders){const days=daysUntilReminder(r.date);if(days!==3&&days!==1)continue;const key=r.id+':'+days;if(sent[key])continue;const title=days===3?'Напоминание через 3 дня':'Напоминание завтра';const body=`${r.title}${r.note?' · '+r.note:''} — ${fmtDate(r.date)}`;try{if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,{body,tag:'docturn-'+key,icon:'./icon-192.png',badge:'./icon-192.png',data:{reminderId:r.id}});}else{new Notification(title,{body,tag:'docturn-'+key});}sent[key]=Date.now();changed=true;}catch(error){console.warn('Docturn notification failed:',error);}}if(changed)localStorage.setItem('docturnReminderNotices',JSON.stringify(sent));}
+function reminderDialog(){openModal('Новое напоминание',`<form id="remForm" class="form-grid"><div class="field"><label>Название события</label><input id="remTitle" required placeholder="Например, окончание договора"></div><div class="field"><label>Дата</label><input id="remDate" type="date" required min="${localDateKey(new Date())}"></div><div class="field"><label>Комментарий</label><input id="remNote" placeholder="Необязательно"></div><p class="hint">Можно включить уведомления за 3 дня и за 1 день. Разрешение Android будет запрошено при сохранении.</p><button class="btn">Сохранить напоминание</button></form>`);$('remForm').onsubmit=async e=>{e.preventDefault();const permission=await ensureNotificationPermission();const newReminder={id:crypto.randomUUID(),title:$('remTitle').value,date:$('remDate').value,note:$('remNote').value};reminders.push(newReminder);localStorage.setItem('docturnReminders',JSON.stringify(reminders));if(window.AndroidDocturn){try{AndroidDocturn.scheduleReminder(newReminder.id,newReminder.title,newReminder.note,newReminder.date);}catch(err){console.warn('Native reminder scheduling failed:',err);}}closeModal();renderAll();renderReminders();if(permission)toast('Напоминание создано · уведомления включены');else toast('Напоминание создано · разрешите уведомления в настройках Android');await notifyUpcomingReminders();};}
+function renderAll(){renderHome();if($('page-documents').classList.contains('active'))renderDocs();}
+document.addEventListener('click',async e=>{
+ const nav=e.target.closest('[data-page]');if(nav)navigate(nav.dataset.page);
+ const go=e.target.closest('[data-goto]');if(go)navigate(go.dataset.goto);
+ if(e.target.closest('#enableNotifications')){
+   const help=$('notificationHelp');
+   if(window.AndroidDocturn){AndroidDocturn.requestNotificationPermission();if(help)help.textContent='Запрошено системное разрешение Android. Напоминания будут приходить даже при закрытом приложении.';toast('Проверьте системный запрос разрешения');}
+    else if(!('Notification' in window)){if(help)help.textContent='В этом браузере уведомления не поддерживаются. Откройте приложение Docturn или используйте браузер с поддержкой уведомлений.';toast('Уведомления недоступны в этом режиме');}
+   else {try{const result=await Notification.requestPermission();if(result==='granted'){if(help)help.textContent='Уведомления разрешены. Docturn проверяет сроки при открытии приложения.';toast('Уведомления разрешены');await notifyUpcomingReminders();}else{if(help)help.textContent='Разрешение не выдано. Проверьте настройки уведомлений Docturn в Android.';toast('Разрешение на уведомления не получено');}}catch(err){if(help)help.textContent='Не удалось запросить разрешение. Если приложение открыто в Android WebView, настройку нужно добавить в Android Studio.';}}
+ }
+ if(e.target.closest('#uploadTop,#uploadHome,#uploadDocs,#emptyUpload'))uploadDialog();
+ if(e.target.closest('#modalClose'))closeModal();
+ const folder=e.target.closest('[data-folder]');if(folder){currentFilter=folder.dataset.folder;navigate('documents',true);$('categoryFilter').value=currentFilter;}
+ const folderDelete=e.target.closest('[data-delete-folder]');
+ if(folderDelete){
+   const name=folderDelete.dataset.deleteFolder;
+   if(folders.length<=1){toast('Нельзя удалить последнюю категорию');return;}
+   const fallback=folders.find(f=>f!==name)||'Личные документы';
+   const count=docs.filter(d=>d.category===name).length;
+   const message=count
+     ? `Удалить категорию «${name}»? Документы (${count}) будут перенесены в «${fallback}». Сами файлы не удалятся.`
+     : `Удалить пустую категорию «${name}»?`;
+   const accepted=await confirmDialog('Удаление категории',message,'Удалить категорию');
+   if(accepted){
+     folders=folders.filter(f=>f!==name);
+     for(const d of docs){if(d.category===name){d.category=fallback;await saveDoc(d);}}
+     if(currentFilter===name)currentFilter='all';
+     localStorage.setItem('docturnFolders',JSON.stringify(folders));
+     docs=await getDocs();renderAll();toast('Категория удалена');
+   }
+ }
+
+ const del=e.target.closest('[data-delete]');if(del){const accepted=await confirmDialog('Удаление документа','Удалить этот документ?','Удалить документ');if(accepted){await deleteDoc(del.dataset.delete);docs=await getDocs();renderAll();toast('Документ удалён');}}
+ const down=e.target.closest('[data-download]');if(down){const d=docs.find(x=>x.id===down.dataset.download);if(d){const url=URL.createObjectURL(d.blob);const a=document.createElement('a');a.href=url;a.download=d.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}}
+ const rd=e.target.closest('[data-reminder-delete]');if(rd){if(window.AndroidDocturn){try{AndroidDocturn.cancelReminder(rd.dataset.reminderDelete);}catch(err){console.warn(err);}}reminders=reminders.filter(r=>r.id!==rd.dataset.reminderDelete);localStorage.setItem('docturnReminders',JSON.stringify(reminders));renderReminders();renderHome();}
+ if(e.target.closest('#newFolder')){openModal('Новая папка',`<form id="folderForm" class="form-grid"><div class="field"><label>Название папки</label><input id="folderName" required maxlength="35" placeholder="Например, Образование"></div><button class="btn">Создать папку</button></form>`);$('folderForm').onsubmit=e=>{e.preventDefault();const n=$('folderName').value.trim();if(n&&!folders.includes(n)){folders.push(n);localStorage.setItem('docturnFolders',JSON.stringify(folders));closeModal();renderAll();renderDocs();toast('Папка создана');}};}
+ if(e.target.closest('#newReminder'))reminderDialog();
+ const templ=e.target.closest('[data-template]');if(templ){const n=templ.dataset.template;const content=`${n}\n\nДата: __________________\n\nСодержание:\n\n\nПодпись: __________________\n`;const blob=new Blob([content],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Шаблон подготовлен');}
+ if(e.target.closest('#customTemplate')){openModal('Добавить шаблон',`<form id="customForm" class="form-grid"><div class="field"><label>Название</label><input id="customName" required></div><div class="field"><label>Текст шаблона</label><textarea id="customText" required></textarea></div><button class="btn">Скачать шаблон</button></form>`);$('customForm').onsubmit=e=>{e.preventDefault();const b=new Blob([$('customText').value],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=$('customName').value+'.txt';a.click();closeModal();};}
+ if(e.target.closest('#exportData')){const data=docs.map(({name,category,size,added,description})=>({name,category,size,added:fmtDate(added),description}));const b=new Blob(['\\ufeff',JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='docturn-document-list.json';a.click();}
+});
+document.querySelector('.user-mini').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();navigate('settings');}});
+$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal();});
+$('categoryFilter').addEventListener('change',e=>{currentFilter=e.target.value;renderDocs();});
+$('searchForm').addEventListener('submit',e=>{e.preventDefault();runSearch();});$('globalSearch').addEventListener('input',runSearch);
+$('profileForm').onsubmit=e=>{e.preventDefault();const n=$('profileName').value.trim();localStorage.setItem('docturnName',n);localStorage.setItem('docturnEmail',$('profileEmail').value.trim());$('sideName').textContent=n||'Мой профиль';$('sideAvatar').textContent=(n[0]||'D').toUpperCase();$('profileAvatar').textContent=(n[0]||'D').toUpperCase();renderHome();toast('Профиль сохранён');};
+async function init(){db=await openDB();docs=await getDocs();reminders=JSON.parse(localStorage.getItem('docturnReminders')||'[]');if(window.AndroidDocturn){for(const r of reminders){try{AndroidDocturn.scheduleReminder(r.id,r.title,r.note||'',r.date);}catch(err){console.warn('Native reminder restore failed:',err);}}}folders=JSON.parse(localStorage.getItem('docturnFolders')||'null')||folders;const n=localStorage.getItem('docturnName')||'';$('profileName').value=n;$('profileEmail').value=localStorage.getItem('docturnEmail')||'';$('sideName').textContent=n||'Мой профиль';$('sideAvatar').textContent=(n[0]||'D').toUpperCase();$('profileAvatar').textContent=(n[0]||'D').toUpperCase();renderAll();await notifyUpcomingReminders();}
+init().catch(err=>{console.error(err);toast('Не удалось открыть локальное хранилище');});
+window.addEventListener('focus',()=>notifyUpcomingReminders());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)notifyUpcomingReminders();});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.stat[role="button"]')){e.preventDefault();navigate(e.target.dataset.goto);}});
+ // Автообновление интерфейса без переустановки APK. Данные IndexedDB/localStorage не затрагиваются.
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  let waitingWorker = null;
+  let reloadingForUpdate = false;
+  const banner = $('updateBanner');
+  const applyButton = $('applyUpdate');
+  const showUpdate = worker => { waitingWorker = worker; banner.classList.add('show'); };
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloadingForUpdate) return;
+    reloadingForUpdate = true;
+    window.location.reload();
+  });
+
+  applyButton.addEventListener('click', () => {
+    if (waitingWorker) waitingWorker.postMessage('DOCTURN_SKIP_WAITING');
+    applyButton.disabled = true;
+    applyButton.textContent = 'Обновляем…';
+  });
+
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+      await registration.update();
+      if (registration.waiting && navigator.serviceWorker.controller) showUpdate(registration.waiting);
+      registration.addEventListener('updatefound', () => {
+        const installing = registration.installing;
+        if (!installing) return;
+        installing.addEventListener('statechange', () => {
+          if (installing.state === 'installed' && navigator.serviceWorker.controller) showUpdate(registration.waiting || installing);
+        });
+      });
+    } catch (error) {
+      console.warn('Docturn update check failed:', error);
+    }
+  });
+}
+</script>
+</body></html>
