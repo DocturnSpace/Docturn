@@ -1,0 +1,9 @@
+{
+  "name": "Docturn — документы в порядке",
+  "short_name": "Docturn",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#df3935",
+  "description": "Хранение и организация документов"
+}
