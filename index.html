@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0D1420">
+<meta name="description" content="Docturn — пространство для хранения и организации документов">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Docturn — Документы и редактор</title>
+<style>
+:root{--red:#df3935;--red2:#c92f2b;--ink:#191b1f;--muted:#777c84;--line:#e8e9eb;--paper:#fafaf9;--soft:#f1f2f2;--white:#fff;--green:#287a58;--shadow:0 12px 40px #17191d0d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:#fff;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;z-index:5}.brand{font-size:25px;font-weight:850;letter-spacing:-1.3px;padding:0 12px 29px}.brand i{display:inline-block;width:8px;height:8px;background:var(--red);border-radius:50%;margin-left:2px}.nav-label{font-size:10px;color:#a0a3a8;font-weight:800;letter-spacing:1.4px;padding:12px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:10px;color:#666d75;display:flex;gap:12px;align-items:center;font-weight:600}.nav button.active,.nav button:hover{background:#fff0ef;color:var(--red)}.ico{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:19px;line-height:1}.ico svg{width:21px;height:21px;display:block;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}.side-bottom{margin-top:auto}.user-mini{display:flex;align-items:center;gap:10px;padding:14px 10px;border-top:1px solid var(--line);margin-top:15px;cursor:pointer;border-radius:10px}.user-mini:hover{background:#fff7f6}.avatar{width:34px;height:34px;border-radius:50%;background:#fff0ef;color:var(--red);display:grid;place-items:center;font-weight:800}.user-mini small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.main{margin-left:248px;padding:0 38px 50px;max-width:1600px}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}.crumb{font-size:13px;color:var(--muted)}.top-actions{display:flex;align-items:center;gap:10px}.search{width:min(300px,35vw);position:relative;display:flex;align-items:center}.search input{width:100%;min-width:0;padding:11px 42px 11px 37px;border:1px solid var(--line);border-radius:999px;background:#fff;outline:none}.search-submit{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:var(--soft);color:var(--red);font-size:19px;line-height:1}.search-submit:hover{background:#ffe4e2}.search-submit{display:grid;place-items:center;padding:0}.search-submit svg{width:19px;height:19px;display:block;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.search input::-webkit-search-cancel-button{cursor:pointer}.search span{position:absolute;left:14px;top:10px;color:#9a9da2}.btn{border:1px solid var(--red);background:var(--red);color:white;padding:11px 17px;border-radius:999px;font-weight:700}.btn:hover{background:var(--red2)}.btn.secondary{background:white;color:var(--ink);border-color:var(--line)}.btn.small{padding:8px 12px;font-size:12px}.content{padding:34px 0}.heading-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:25px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--red);font-weight:800;text-transform:uppercase}.heading h1{font-size:34px;letter-spacing:-1.6px;margin:8px 0 6px}.sub{color:var(--muted);margin:0;line-height:1.6}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;cursor:pointer;transition:border-color .18s,transform .18s}.stat:hover,.stat:focus-visible{border-color:var(--red);transform:translateY(-2px);outline:none}.stat-top{color:var(--muted);font-size:12px}.stat-num{font-size:29px;font-weight:800;letter-spacing:-1px;margin-top:10px}.stat-foot{font-size:11px;color:#9a9da2;margin-top:4px}.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}.section-title h2{font-size:17px;margin:0;letter-spacing:-.4px}.folders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.folder{border:1px solid var(--line);background:#fff;border-radius:14px;padding:17px;text-align:left;transition:.15s}.folder:hover,.doc:hover{border-color:#efaaa7;transform:translateY(-1px)}.folder-card{position:relative;min-width:0}.folder-open{width:100%;min-height:112px}.folder-delete{position:absolute;right:8px;top:8px;border:0;background:#fff0ef;color:var(--red);border-radius:8px;width:28px;height:28px;font-size:18px;line-height:1}.folder-delete:hover{background:#ffd9d6}.reminders-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:16px}.reminders-layout .panel{min-height:260px}.nav button{min-width:0}.nav button span:last-child{min-width:0}.folder-icon{font-size:22px;margin-bottom:13px}.folder b{display:block;font-size:13px}.folder small{color:var(--muted);display:block;margin-top:5px}.doc-list{display:grid;gap:9px}.doc{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px;transition:.15s;min-width:0}.file-icon{width:39px;height:43px;border-radius:9px;background:#fff0ef;color:var(--red);display:grid;place-items:center;font-size:10px;font-weight:900;flex:none}.doc-info{min-width:0;flex:1}.doc-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.doc-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.doc-date{font-size:11px;color:var(--muted);white-space:nowrap}.doc-actions{display:flex;gap:5px}.icon-btn{border:0;background:transparent;color:#81858c;border-radius:8px;padding:7px}.icon-btn:hover{background:var(--soft);color:var(--red)}.empty{border:1px dashed #d8dade;border-radius:15px;padding:38px 20px;text-align:center;color:var(--muted);background:#fff}.empty strong{display:block;color:var(--ink);margin:8px 0}.empty .btn{margin-top:13px}.page{display:none}.page.active{display:block}.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.panel h3{margin:0 0 15px;font-size:15px}.reminder{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.reminder:last-child{border:0}.date-box{background:#fff0ef;color:var(--red);border-radius:10px;padding:8px 10px;text-align:center;min-width:48px;font-weight:800}.date-box small{display:block;font-size:9px}.reminder-info{flex:1}.reminder-info b{font-size:12px}.reminder-info small{display:block;color:var(--muted);margin-top:4px}.tag{font-size:10px;padding:5px 8px;border-radius:99px;background:#f2f3f3;color:#777}.tag.soon{background:#fff4e5;color:#9b6818}.form-grid{display:grid;gap:13px}.field label{display:block;font-size:11px;font-weight:750;color:#555;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid #dedfe1;border-radius:10px;padding:12px;background:white;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #df39351a}.field textarea{min-height:90px;resize:vertical}.modal-back{display:none;position:fixed;inset:0;background:#17191d66;z-index:20;align-items:center;justify-content:center;padding:16px}.modal-back.open{display:flex}.modal{width:min(520px,100%);background:#fff;border-radius:19px;padding:24px;box-shadow:0 24px 80px #0003;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal-head h2{font-size:20px;margin:0}.close{border:0;background:var(--soft);border-radius:50%;width:31px;height:31px}.confirm-copy{font-size:14px;line-height:1.65;color:#555b63;white-space:pre-line}.confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}.btn.danger{background:var(--red);border-color:var(--red);color:#fff}.btn.danger:hover{background:var(--red2)}.toast{position:fixed;bottom:22px;right:22px;background:#202329;color:#fff;padding:12px 17px;border-radius:11px;z-index:30;box-shadow:var(--shadow);display:none}.toast.show{display:block}.hint{font-size:11px;color:var(--muted);line-height:1.55}.template-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.template{border:1px solid var(--line);border-radius:13px;padding:16px;background:white}.template b{display:block;margin:8px 0}.template p{color:var(--muted);font-size:12px;line-height:1.5}
+/* Refined layout */
+.nav-label{padding:13px 10px 12px;line-height:1.5;letter-spacing:1.25px;white-space:nowrap}
+.nav{gap:7px}.nav button{min-height:43px;padding:11px 13px}
+.search span{display:none}.search input{padding-left:16px}
+.top-actions{gap:12px;flex:1;width:100%}.topbar{padding:0 2px}.topbar .search{width:100%;max-width:none}
+.profile-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px;align-items:start}
+.profile-panel,.storage-panel{min-height:270px}
+.profile-card-head{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.profile-card-head h3{margin:0 0 4px}.profile-card-head .hint{margin:0}
+.profile-avatar{width:54px;height:54px;font-size:20px}
+.profile-panel .btn{margin-top:5px;justify-self:start;min-width:180px}
+.upcoming-panel{padding:8px 18px;min-height:80px}
+.reminder.nearest{background:#fff7f6;margin:0 -18px;padding:13px 18px;border-bottom-color:#f6d0ce;border-left:3px solid var(--red)}
+.reminder.nearest .date-box{background:var(--red);color:#fff}
+.reminder.nearest .reminder-info b{color:var(--red2)}
+.reminder.overdue .date-box{background:#b42318;color:#fff}
+.reminder.overdue .reminder-info b{color:#b42318}
+.reminder-status{font-size:10px;font-weight:750;color:var(--red);white-space:nowrap}
+.home-reminder-empty{padding:18px 4px;color:var(--muted);font-size:13px}
+@media(max-width:900px){.profile-layout{grid-template-columns:1fr}}
+
+.mobile-head{display:none}
+@media(max-width:900px){.sidebar{width:210px}.main{margin-left:210px;padding:0 23px}.folders{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.reminders-layout{grid-template-columns:1fr}}@media(max-width:650px){.sidebar{inset:auto 0 0;width:100%;height:67px;padding:5px 8px;border-right:0;border-top:1px solid var(--line);display:block}.brand,.nav-label,.side-bottom{display:none}.nav{height:100%;display:flex;justify-content:space-around;align-items:center}.nav button{flex:1 1 0;min-width:0;justify-content:center;flex-direction:column;gap:2px;padding:7px 1px;font-size:9px;white-space:nowrap}.nav button[data-page="reminders"]{font-size:9px}.nav button[data-page="reminders"] .ico{width:19px;height:19px}.nav button[data-page="reminders"] .ico svg{width:18px;height:18px}.nav button .ico{line-height:1}.ico{width:23px;height:23px;font-size:19px}.ico svg{width:22px;height:22px}.main{margin:0;padding:0 16px 90px}.topbar{height:62px}.crumb{display:none}.search{width:100%;max-width:none}.top-actions{width:100%}.top-actions .btn{padding:10px 13px;font-size:11px}.content{padding:25px 0}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:29px}.stats{gap:8px}.stat{padding:12px}.stat-num{font-size:23px}.stat-top{font-size:10px}.stat-foot{font-size:9px}.folders{gap:8px}.folder{padding:13px}.two-col{grid-template-columns:1fr}.doc-date{display:none}.doc-actions .icon-btn{padding:5px}.template-grid{grid-template-columns:1fr}}
+
+/* In-app update notice */
+.update-banner{display:none;position:sticky;top:8px;z-index:40;margin:10px auto 0;max-width:720px;padding:12px 14px;background:#202329;color:#fff;border-radius:13px;box-shadow:0 8px 28px #0002;align-items:center;justify-content:space-between;gap:12px}
+.update-banner.show{display:flex}.update-banner p{margin:0;font-size:13px;line-height:1.4}.update-banner button{flex:none;border:0;border-radius:999px;padding:9px 14px;background:var(--red);color:#fff;font-weight:750}
+@media(max-width:600px){.update-banner{margin:8px 12px;padding:10px 12px}.update-banner p{font-size:12px}}
+
+/* Docturn — Dark graphite / ice blue theme */
+:root{
+  color-scheme:dark;
+  --red:#79AFFF;
+  --red2:#9BC2FF;
+  --ink:#F2F5FA;
+  --muted:#A3B0C2;
+  --line:#2A3A50;
+  --paper:#0D1420;
+  --soft:#202D40;
+  --white:#172436;
+  --green:#63C99A;
+  --shadow:0 14px 42px #0006;
+}
+body{background:var(--paper);color:var(--ink)}
+.sidebar{background:#111C2B;border-color:var(--line)}
+.brand{color:#F5F8FF}
+.brand i{background:var(--red)}
+.nav-label{color:#8292A8}
+.nav button{color:#AAB7C8}
+.nav button.active,.nav button:hover{background:#21334B;color:var(--red)}
+.user-mini{border-color:var(--line)}
+.user-mini:hover{background:#1A2A3E}
+.avatar{background:#233B5A;color:#A9CBFF}
+.topbar{border-color:var(--line)}
+.crumb,.sub,.stat-top,.doc-date,.doc-info small,.folder small,
+.reminder-info small,.hint,.template p{color:var(--muted)}
+.search input,.field input,.field select,.field textarea,
+#categoryFilter{background:#111D2D!important;color:var(--ink)!important;border-color:var(--line)!important}
+.search input::placeholder,.field input::placeholder,.field textarea::placeholder{color:#77879D}
+.search input:focus,.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--red)!important;box-shadow:0 0 0 3px #79AFFF24
+}
+.search-submit{background:#243954;color:#A9CBFF}
+.search-submit:hover{background:#304B6C}
+.btn{background:var(--red);border-color:var(--red);color:#0D1726}
+.btn:hover{background:var(--red2);border-color:var(--red2)}
+.btn.secondary{background:#1A293C;color:#EAF1FC;border-color:#35465D}
+.btn.secondary:hover{background:#243750;border-color:#506783}
+.stat,.folder,.doc,.panel,.template,.modal,.empty{
+  background:#152235;border-color:var(--line);color:var(--ink)
+}
+.stat:hover,.stat:focus-visible{border-color:var(--red)}
+.folder:hover,.doc:hover{border-color:#5477A2}
+.folder-delete{background:#26364B;color:#A9CBFF}
+.folder-delete:hover{background:#344B68}
+.file-icon{background:#263B57;color:#A9CBFF}
+.icon-btn{color:#9EADC1}
+.icon-btn:hover{background:#25364C;color:var(--red)}
+.empty{border-color:#3A4C64;color:var(--muted)}
+.empty strong{color:var(--ink)}
+.date-box{background:#263B57;color:#A9CBFF}
+.tag{background:#263448;color:#B5C1D0}
+.tag.soon{background:#493B27;color:#F0C47A}
+.reminder{border-color:var(--line)}
+.reminder.nearest{background:#1D3048;border-bottom-color:#385474}
+.reminder.nearest .date-box{background:var(--red);color:#102039}
+.reminder.nearest .reminder-info b,.reminder.nearest .reminder-status{color:#A9CBFF}
+.reminder.overdue .date-box{background:#713B42;color:#FFD8DB}
+.reminder.overdue .reminder-info b{color:#FF9DA5}
+.field label{color:#C4CEDB}
+.modal-back{background:#050A12C9}
+.modal{box-shadow:0 24px 80px #0009}
+.close{background:#26364B;color:#EAF1FC}
+.confirm-copy{color:#C2CDDA}
+.toast,.update-banner{background:#26364B;color:#F4F7FC}
+.update-banner button{background:var(--red);color:#102039}
+.profile-panel,.storage-panel{background:#152235}
+.home-reminder-empty{color:var(--muted)}
+.reminder-status{color:#A9CBFF}
+.folder-icon{filter:saturate(.75)}
+/* Keep native controls readable in the dark interface */
+select option{background:#172436;color:#F2F5FA}
+input,textarea,select{accent-color:#79AFFF}
+::selection{background:#79AFFF55;color:#fff}
+@media(prefers-reduced-motion:no-preference){
+  .btn,.nav button,.stat,.folder,.doc,.icon-btn{transition:background-color .18s,border-color .18s,color .18s,transform .18s}
+}
+
+
+/* Mobile empty state: keep the sentence together and center the upload action */
+.empty-copy{display:block;max-width:100%;line-height:1.45}
+.empty #emptyUpload{display:block;width:max-content;max-width:100%;margin:14px auto 0}
+@media(max-width:650px){
+  .empty{padding:32px 14px}
+  .empty-copy{font-size:clamp(15px,3.4vw,20px);text-align:center;max-width:100%;margin:0 auto}
+  .empty #emptyUpload{margin:14px auto 0;padding:10px 18px;font-size:14px}
+}
+
+
+/* Profile avatar and language controls */
+.avatar-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.avatar-controls .field{flex:1;min-width:190px}
+.avatar-controls input{color:var(--muted)}
+.language-field{max-width:320px;margin:0 0 18px}
+.profile-avatar,.user-mini .avatar{overflow:hidden}
+.profile-avatar img,.user-mini .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+
+.app-update-panel{grid-column:1/-1}
+.update-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}
+.app-update-panel .hint{margin:8px 0 0;line-height:1.5}
+@media(max-width:650px){.update-actions{flex-direction:column}.update-actions .btn{width:100%}}
+
+
+/* Unified file picker: the whole field is an obvious, clickable control */
+.file-picker{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 13px;border:1.5px solid #b8d8f5;border-radius:12px;background:#eef7ff;color:#173b5e;cursor:pointer;transition:.15s}
+.file-picker:hover,.file-picker:focus-within{border-color:#438fd0;background:#e2f1ff;box-shadow:0 0 0 3px #438fd01c}
+.file-picker .file-picker-icon{font-size:19px;flex:none}
+.file-picker .file-picker-label{font-weight:750;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-picker .file-picker-hint{margin-left:auto;color:#56758f;font-size:11px;white-space:nowrap}
+.file-picker input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.file-picker.has-file{background:#f0faf5;border-color:#a8d9bd;color:#205b3c}
+.file-picker.has-file .file-picker-hint{color:#47785c}
+
+
+/* Compact, centered file selection and clickable profile avatar */
+.file-picker{justify-content:center;min-height:66px;padding:12px 18px;text-align:center;background:#eef7ff;color:#173b5e}
+.file-picker .file-picker-icon,.file-picker .file-picker-hint{display:none!important}
+.file-picker .file-picker-label{font-size:16px;font-weight:800;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.file-picker.has-file .file-picker-label{font-size:14px}
+.avatar-file-input{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10000px}
+.avatar-trigger{border:0;padding:0;cursor:pointer;flex:none;transition:transform .16s,box-shadow .16s}
+.avatar-trigger:hover,.avatar-trigger:focus-visible{transform:scale(1.05);box-shadow:0 0 0 4px #79AFFF35;outline:none}
+.avatar-trigger img{pointer-events:none}
+.avatar-actions{display:flex;gap:10px;justify-content:center}
+.avatar-actions .btn{flex:1;min-width:0}
+@media(max-width:650px){.file-picker{min-height:66px}.file-picker .file-picker-label{font-size:16px}}
+
+
+/* Docturn Armenian document studio */
+.template-toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px}.template-toolbar input,.template-toolbar select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-width:170px}.template-grid.studio-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.studio-template{display:flex;flex-direction:column;min-height:190px}.studio-template .template-desc{color:var(--muted);font-size:12px;line-height:1.55;flex:1}.studio-template .template-meta{font-size:10px;color:var(--red);font-weight:800;letter-spacing:.6px;text-transform:uppercase}.studio-template .btn{align-self:flex-start;margin-top:12px}.editor-shell{background:#e9eaec;border:1px solid #dfe1e4;border-radius:16px;overflow:hidden}.editor-top{background:#fff;border-bottom:1px solid var(--line);padding:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.editor-top input{border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:160px;flex:1}.editor-tools{display:flex;gap:5px;flex-wrap:wrap;padding:10px 12px;background:#fbfbfb;border-bottom:1px solid var(--line)}.editor-tools button,.editor-tools select{border:1px solid #e1e2e4;background:white;border-radius:7px;min-width:34px;height:34px;padding:0 9px;color:#333}.editor-tools button:hover{border-color:var(--red);color:var(--red)}.editor-tools .tool-sep{width:1px;background:#ddd;margin:3px 4px}.editor-ruler{height:24px;margin:0 auto;width:min(794px,calc(100% - 24px));background:repeating-linear-gradient(90deg,#aeb2b8 0 1px,transparent 1px 25px);border-left:1px solid #aeb2b8;border-right:1px solid #aeb2b8;position:relative}.editor-ruler:after{content:'0     1     2     3     4     5     6     7     8';position:absolute;inset:3px 8px;color:#858990;font-size:9px;letter-spacing:14px;white-space:nowrap;overflow:hidden}.editor-workspace{padding:24px 12px;overflow:auto;max-height:calc(100vh - 320px);min-height:540px}.a4-page{position:relative;background:#fff;width:794px;min-height:1123px;margin:0 auto 22px;padding:88px 82px 82px;box-shadow:0 3px 16px #00000012;color:#111;font-family:'Times New Roman',serif;font-size:14pt;line-height:1.45}.a4-header,.a4-footer{font-family:Arial,sans-serif;font-size:9pt;color:#666;min-height:18px;outline:none}.a4-header{position:absolute;top:32px;left:82px;right:82px;border-bottom:1px solid #eee;padding-bottom:7px}.a4-footer{position:absolute;bottom:30px;left:82px;right:82px;border-top:1px solid #eee;padding-top:7px;text-align:center}.a4-content{min-height:900px;outline:none;overflow-wrap:anywhere}.a4-content:focus{outline:none}.a4-content table{border-collapse:collapse;width:100%;margin:12px 0}.a4-content td,.a4-content th{border:1px solid #555;padding:6px;min-width:45px}.editor-status{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 14px;background:#fff;border-top:1px solid var(--line);font-size:11px;color:var(--muted);flex-wrap:wrap}.editor-actions{display:flex;gap:8px;flex-wrap:wrap}.editor-actions .btn{padding:9px 13px}.editor-warning{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:#fff8e9;color:#78571d;font-size:11px;line-height:1.55}.editor-back{margin-bottom:14px}.a4-content [contenteditable=true]:focus{outline:1px dashed #d7a09e}
+@media(max-width:900px){.template-grid.studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.a4-page{width:100%;min-width:650px}.editor-workspace{padding:14px 8px}}
+@media(max-width:650px){.template-grid.studio-grid{grid-template-columns:1fr}.editor-top{padding:9px}.editor-top input{min-width:100%}.editor-workspace{max-height:calc(100vh - 300px);min-height:480px}.a4-page{padding:78px 48px 75px;min-height:980px}.a4-header{left:48px;right:48px}.a4-footer{left:48px;right:48px}.editor-ruler{display:none}}
+
+.editor-zoom-controls{display:inline-flex;align-items:center;gap:5px;margin-left:3px}.editor-zoom-controls button{min-width:34px!important;height:32px!important;font-weight:700}.editor-zoom-controls #editorZoomValue{min-width:42px;text-align:center;font-size:11px;color:#555}.editor-zoom-controls #editorZoomReset{font-size:10px;min-width:42px!important}.editor-workspace{touch-action:pan-x pan-y;overscroll-behavior:contain}.a4-page{zoom:1}
+@media(max-width:650px){.editor-zoom-controls{gap:3px}.editor-zoom-controls button{min-width:30px!important;padding:0 6px!important}}
+@media print{body{background:#fff}body *{visibility:hidden!important}.editor-shell,.editor-workspace,.a4-page,.a4-page *{visibility:visible!important}.editor-shell{border:0;overflow:visible;position:static}.editor-workspace{padding:0;overflow:visible;max-height:none;min-height:0}.a4-page{position:static;width:auto;min-width:0;min-height:0;margin:0;padding:0;box-shadow:none}.a4-header{position:static;border:0;margin-bottom:18px}.a4-footer{position:static;margin-top:22px}.a4-content{min-height:0}.editor-top,.editor-tools,.editor-ruler,.editor-status,.editor-back,.editor-warning,.sidebar,.topbar{display:none!important}@page{size:A4;margin:25mm 22mm;@bottom-center{content:counter(page) " / " counter(pages);font:9pt Arial;color:#666}}}
+
+
+/* Refined document editor and template typography */
+.template-toolbar input{flex:1;min-width:220px}
+.studio-template{min-height:205px;padding:20px;border-radius:16px}
+.studio-template b{font-size:15px;line-height:1.4;min-height:42px}
+.studio-template .template-desc{font-size:12px;line-height:1.65}
+.editor-top{position:sticky;top:0;z-index:3}
+.editor-top input{min-width:180px}
+.editor-tools select{max-width:190px}
+.editor-tools button:focus-visible,.editor-tools select:focus-visible{outline:2px solid #df3935;outline-offset:2px}
+.editor-workspace{background:#e9eaec}
+.a4-page{box-sizing:border-box;padding:82px 78px 76px;min-height:1123px;overflow:visible}
+.a4-content{font-family:"Times New Roman",serif;font-size:14pt;line-height:1.5;min-height:930px;white-space:normal}
+.a4-content p{margin:0 0 12px;text-align:justify;orphans:2;widows:2}
+.a4-content h1,.a4-content h2,.a4-content h3{font-family:"Times New Roman",serif;color:#111;line-height:1.25;break-after:avoid}
+.a4-content h1{font-size:18pt;margin:20px 0 14px}
+.a4-content h2{font-size:16pt;margin:18px 0 14px}
+.a4-content h3{font-size:14pt;margin:16px 0 9px}
+.a4-content table{table-layout:fixed}
+.a4-content td,.a4-content th{vertical-align:top;overflow-wrap:anywhere}
+.a4-content img{max-width:100%;height:auto}
+.a4-content .page-break{break-before:page;page-break-before:always;height:1px;border:0}
+.a4-header:empty:before,.a4-footer:empty:before{content:attr(data-placeholder);color:#b8bbc0}
+.editor-status{position:sticky;bottom:0;z-index:2}
+@media(max-width:650px){.editor-top input{min-width:100%}.editor-tools select{max-width:48%}.a4-page{padding:76px 42px 70px;min-height:980px}.a4-header{left:42px;right:42px}.a4-footer{left:42px;right:42px}}
+@media print{
+ .a4-page{min-height:0;overflow:visible}
+ .a4-content{min-height:0}
+ .a4-content p{break-inside:avoid}
+ .a4-content h1,.a4-content h2,.a4-content h3{break-after:avoid}
+ .a4-content .page-break{break-before:page;page-break-before:always}
+}
+
+/* V6: readable template search and category controls in the dark interface */
+#templateSearch,#templateCategory,.template-toolbar input,.template-toolbar select{background-color:#fff!important;color:#202938!important;-webkit-text-fill-color:#202938!important;border:1px solid #cbd2dc!important;caret-color:#202938!important}
+#templateSearch::placeholder,.template-toolbar input::placeholder{color:#697586!important;-webkit-text-fill-color:#697586!important;opacity:1!important}
+#templateCategory option,.template-toolbar select option{background:#fff!important;color:#202938!important}
+#templateSearch:focus,#templateCategory:focus{outline:none;border-color:#df3935!important;box-shadow:0 0 0 3px #df39351f}
+
+
+/* ===== Documents list: large, well-spaced actions ===== */
+.doc{flex-wrap:wrap;row-gap:12px}
+.doc-actions{gap:10px;flex:0 0 auto}
+.doc-actions .icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;min-width:46px;padding:0 16px;border-radius:12px;background:#1E2F46;border:1px solid #35465D;color:#EAF1FC;font-size:13px;font-weight:600;-webkit-tap-highlight-color:transparent}
+.doc-actions .icon-btn svg{width:20px;height:20px;flex:none}
+.doc-actions .icon-btn:hover,.doc-actions .icon-btn:active{background:#2A4160;border-color:#5477A2;color:#fff}
+.doc-actions .icon-btn.danger{color:#FF9DA5;border-color:#5A3A44;background:#2A1F2B}
+.doc-actions .icon-btn.danger:hover,.doc-actions .icon-btn.danger:active{background:#47262F;border-color:#8A4452;color:#FFC2C8}
+@media(max-width:650px){
+  .doc-actions{flex:1 1 100%}
+  .doc-actions .icon-btn{flex:1 1 0;padding:0 8px}
+}
+.doc-viewer{display:grid;place-items:center;background:#0E1826;border-radius:14px;padding:10px;max-height:62vh;overflow:auto}
+.doc-viewer img{max-width:100%;max-height:58vh;border-radius:8px}
+.viewer-actions{display:flex;gap:10px;margin-top:14px}
+.viewer-actions .btn{flex:1;margin:0;min-height:46px}
+
+/* ===== Table dialog ===== */
+.tbl-dialog{display:grid;gap:16px}
+.tbl-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1px solid var(--line);border-radius:16px;background:#0F1A2A}
+.tbl-tab{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 10px;border:0;border-radius:12px;background:transparent;color:#C4CEDB;font-weight:700;font-size:14px}
+.tbl-tab svg{width:24px;height:24px;flex:none}
+.tbl-tab b{min-width:24px;padding:2px 7px;border-radius:999px;background:#26364B;color:#EAF1FC;font-size:12px;text-align:center}
+.tbl-tab.active{background:var(--red);color:#0D1726}
+.tbl-tab.active b{background:#0D172633;color:#0D1726}
+.tbl-hint{margin:0;text-align:center;color:var(--muted);font-size:13px}
+.tbl-stepper{display:grid;grid-template-columns:56px 1fr 56px;gap:12px;align-items:center}
+.tbl-stepper button{height:56px;border:1px solid #35465D;border-radius:16px;background:#1A293C;color:#EAF1FC;font-size:26px;font-weight:700;line-height:1}
+.tbl-stepper button:active{background:#2A4160}
+.tbl-stepper button:disabled{opacity:.35}
+.tbl-stepper output{display:block;text-align:center;font-size:34px;font-weight:800;color:var(--ink)}
+.tbl-range{width:100%;height:32px;margin:0}
+.tbl-stage{display:flex;gap:12px;align-items:center;justify-content:center;min-height:170px;padding:14px;border:1px dashed #3A4C64;border-radius:16px;background:#0F1A2A}
+.tbl-stage.cols{flex-direction:column}
+.tbl-axis{display:flex;align-items:center;gap:8px;color:var(--red);font-size:12px;font-weight:700;white-space:nowrap}
+.tbl-stage.rows .tbl-axis{flex-direction:column;align-self:stretch;justify-content:center}
+.tbl-stage.cols .tbl-axis{align-self:stretch;justify-content:center}
+.tbl-line{position:relative;background:var(--red);border-radius:2px}
+.tbl-stage.rows .tbl-line{width:2px;flex:1;min-height:30px}
+.tbl-stage.rows .tbl-line::after{content:"";position:absolute;left:-5px;bottom:-3px;border:6px solid transparent;border-top:9px solid var(--red);border-bottom:0}
+.tbl-stage.cols .tbl-line{height:2px;flex:1;min-width:30px}
+.tbl-stage.cols .tbl-line::after{content:"";position:absolute;right:-3px;top:-5px;border:6px solid transparent;border-left:9px solid var(--red);border-right:0}
+.tbl-grid{display:grid;gap:2px;flex:none}
+.tbl-grid i{display:block;border-radius:3px;background:#26364B}
+.tbl-stage.rows .tbl-grid i.alt{background:#34506F}
+.tbl-stage.cols .tbl-grid i.alt{background:#34506F}
+.tbl-insert{width:100%;margin:0;min-height:50px;justify-self:stretch}
+
+/* ===== Document card: title + date first, file info below ===== */
+.doc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 16px;padding:14px 16px}
+.doc-main{min-width:0}
+.doc-head{display:flex;align-items:flex-start;gap:8px}
+.doc-title{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:16px;line-height:1.3;font-weight:700;color:var(--ink);white-space:normal}
+.doc-edit{flex:none;width:40px;height:40px;margin:-7px -9px 0 0;border:0;border-radius:12px;background:transparent;color:#9EADC1;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.doc-edit svg{width:18px;height:18px}
+.doc-edit:hover,.doc-edit:active{background:#25364C;color:var(--red)}
+.doc-meta{margin-top:4px;font-size:13px;color:var(--muted)}
+.doc-file{display:flex;align-items:center;gap:7px;margin-top:10px;min-width:0;font-size:11px;color:#7F8EA3}
+.doc-ext{flex:none;padding:2px 6px;border-radius:6px;background:#22344D;color:#A9CBFF;font-size:9.5px;font-weight:800;letter-spacing:.4px}
+.doc-filename{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc-size{flex:none;white-space:nowrap}
+.doc-actions{min-width:0}
+.doc-actions .icon-btn{min-width:0;overflow:hidden;white-space:nowrap}
+@media(max-width:650px){
+  .doc{grid-template-columns:minmax(0,1fr)}
+  .doc-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+  .doc-actions .icon-btn{width:100%;padding:0 6px;gap:6px;font-size:12.5px}
+  .doc-actions .icon-btn svg{width:18px;height:18px}
+}
+@media(max-width:350px){.doc-actions .icon-btn svg{display:none}}
+</style>
+
+
+</head>
+<body>
+<div class="update-banner" id="updateBanner" role="status" aria-live="polite"><p>Доступна новая версия Docturn.</p><button type="button" id="applyUpdate">Обновить</button></div>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">Docturn<i></i></div>
+ <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>Главная</button>
+  <button data-page="documents"><span class="ico">▤</span>Документы</button>
+  <button data-page="reminders"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>Напоминания</button>
+  <button data-page="templates"><span class="ico">▧</span>Шаблоны</button>
+  <button data-page="settings"><span class="ico">◉</span>Мой профиль</button>
+ </nav>
+ <div class="side-bottom"><div class="user-mini" data-page="settings" role="button" tabindex="0" title="Открыть мой профиль"><div class="avatar" id="sideAvatar">D</div><div><b id="sideName">Мой профиль</b><small>Личное пространство</small></div></div></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="top-actions"><form class="search" id="searchForm" role="search"><input id="globalSearch" type="search" placeholder="Поиск документов..." autocomplete="off" aria-label="Поиск документов"><button class="search-submit" type="submit" aria-label="Найти документы" title="Найти"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.3 15.3 4.5 4.5"></path></svg></button></form></div></header>
+ <section class="content page active" id="page-home">
+  <div class="heading"><div><div class="eyebrow">Ваше пространство</div><h1>Добро пожаловать<span id="welcomeName"></span>.</h1><p class="sub">Все важные документы и сроки - в одном месте.</p></div><button class="btn" id="uploadHome">＋ Загрузить документ</button></div>
+  <div class="stats"><div class="stat" role="button" tabindex="0" data-goto="documents" aria-label="Открыть все документы"><div class="stat-top">Всего документов</div><div class="stat-num" id="statDocs">0</div><div class="stat-foot">В вашем хранилище</div></div><div class="stat" role="button" tabindex="0" data-goto="documents" aria-label="Открыть папки"><div class="stat-top">Папки</div><div class="stat-num" id="statFolders">4</div><div class="stat-foot">Для организации файлов</div></div><div class="stat" role="button" tabindex="0" data-goto="reminders" aria-label="Открыть напоминания"><div class="stat-top">Ближайшие напоминания</div><div class="stat-num" id="statReminders">0</div><div class="stat-foot">Не пропустите важные даты</div></div></div>
+  <div class="section-title"><h2>Быстрый доступ</h2><button class="btn secondary small" data-goto="documents">Все документы →</button></div>
+  <div class="folders" id="homeFolders"></div>
+  <div class="section-title"><h2>Ближайшие напоминания</h2><button class="btn secondary small" data-goto="reminders">Все напоминания →</button></div><div class="panel upcoming-panel" id="homeReminders"></div><div class="section-title"><h2>Недавно добавленные</h2></div><div class="doc-list" id="recentDocs"></div>
+ </section>
+ <section class="content page" id="page-documents">
+  <div class="heading"><div><div class="eyebrow">Хранилище</div><h1>Мои документы</h1><p class="sub">Загружайте, сортируйте и находите нужные файлы.</p></div><button class="btn" id="uploadDocs">＋ Добавить документ</button></div>
+  <div class="section-title"><h2>Категории</h2><button class="btn secondary small" id="newFolder">＋ Новая папка</button></div>
+  <div class="folders" id="allFolders"></div>
+  <div class="section-title"><h2 id="docListTitle">Все файлы</h2><select id="categoryFilter" style="max-width:190px;padding:9px;border:1px solid var(--line);border-radius:9px;background:white"><option value="all">Все категории</option><option value="__uncategorized">Без категории</option></select></div>
+  <div class="doc-list" id="allDocs"></div>
+ </section>
+ <section class="content page" id="page-reminders">
+  <div class="heading"><div><div class="eyebrow">Контроль сроков</div><h1>Напоминания</h1><p class="sub">Следите за важными датами и сроками действия документов.</p></div><div class="heading-actions"><button class="btn secondary" id="enableNotifications">Включить уведомления</button><button class="btn" id="newReminder">＋ Создать напоминание</button></div></div>
+  <div class="reminders-layout"><div class="panel"><h3>Предстоящие события</h3><div id="reminderList"></div></div><div class="panel"><h3>Как это работает</h3><p class="sub">Добавьте название события и дату. Docturn покажет ближайшие сроки в вашем рабочем пространстве.</p></div></div>
+ </section>
+ <section class="content page" id="page-templates">
+  <div class="heading"><div><div class="eyebrow">Центр документов</div><h1>Шаблоны документов</h1><p class="sub">Заготовки документов для использования в Республике Армения.</p></div><button class="btn" id="blankDocument">＋ Новый документ</button></div>
+  <div class="template-toolbar"><input id="templateSearch" type="search" placeholder="Поиск шаблона..." aria-label="Поиск шаблона"><select id="templateCategory" aria-label="Категория"><option value="all">Все категории</option><option value="Դիմումներ">Заявления</option><option value="Պայմանագրեր">Договоры</option><option value="Աշխատանք և բիզնես">Работа и бизнес</option><option value="Պաշտոնական գրություններ">Официальные обращения</option></select></div>
+  <div class="template-grid studio-grid" id="templateCatalog"></div>
+  <p class="editor-warning">Юридическое примечание: шаблоны являются общими рабочими примерами и сами по себе не гарантируют соответствие законодательству. Перед подписанием или подачей в государственный орган проверьте действующие требования и при необходимости проконсультируйтесь с юристом.</p>
+ </section>
+ <section class="content page" id="page-editor">
+  <button class="btn secondary small editor-back" id="backToTemplates">← К шаблонам</button>
+  <div class="heading"><div><div class="eyebrow">Редактор документов</div><h1>Редактирование документа</h1><p class="sub">Страница A4, форматирование и подготовка к печати.</p></div></div>
+  <div class="editor-shell">
+   <div class="editor-top">
+    <input id="editorName" value="Новый документ" aria-label="Название документа">
+    <button class="btn secondary small" id="openDocument">Открыть документ</button>
+    <input id="documentImportInput" type="file" accept=".docx,.doc,.html,.htm,.txt,.rtf" hidden>
+    <button class="btn secondary small" id="editorSave">Сохранить</button>
+    <button class="btn secondary small" id="editorDownload">Скачать HTML</button>
+    <button class="btn small" id="editorPrint">Печать / PDF</button>
+   </div>
+   <div class="editor-tools" role="toolbar" aria-label="Форматирование">
+    <button type="button" data-cmd="undo" title="Отменить">↶</button><button type="button" data-cmd="redo" title="Повторить">↷</button><span class="tool-sep"></span>
+    <select id="editorBlock" aria-label="Стиль абзаца"><option value="P">Обычный текст</option><option value="H1">Заголовок 1</option><option value="H2">Заголовок 2</option><option value="H3">Заголовок 3</option></select>
+    <select id="editorFont" aria-label="Шрифт"><option value="Times New Roman">Times New Roman</option><option value="Arial">Arial</option><option value="Calibri">Calibri</option><option value="Georgia">Georgia</option></select>
+    <select id="editorSize" aria-label="Размер шрифта"><option value="2">10 pt</option><option value="3">12 pt</option><option value="4" selected>14 pt</option><option value="5">18 pt</option><option value="6">24 pt</option></select>
+    <span class="tool-sep"></span><button type="button" data-cmd="bold" title="Жирный"><b>B</b></button><button type="button" data-cmd="italic" title="Курсив"><i>I</i></button><button type="button" data-cmd="underline" title="Подчёркнутый"><u>U</u></button><button type="button" data-cmd="strikeThrough" title="Зачёркнутый"><s>S</s></button>
+    <span class="tool-sep"></span><button type="button" data-cmd="justifyLeft" title="По левому краю">≡</button><button type="button" data-cmd="justifyCenter" title="По центру">☰</button><button type="button" data-cmd="justifyRight" title="По правому краю">☷</button><button type="button" data-cmd="justifyFull" title="По ширине">▤</button>
+    <span class="tool-sep"></span><button type="button" data-cmd="insertUnorderedList" title="Маркированный список">• Список</button><button type="button" data-cmd="insertOrderedList" title="Нумерованный список">1. Список</button><button type="button" data-cmd="indent" title="Увеличить отступ">→</button><button type="button" data-cmd="outdent" title="Уменьшить отступ">←</button>
+    <span class="tool-sep"></span><button type="button" id="editorTable">＋ Таблица</button><button type="button" id="editorImage">＋ Изображение</button><input id="editorImageInput" type="file" accept="image/*" hidden><button type="button" id="editorPageBreak">Разрыв страницы</button><button type="button" data-cmd="insertHorizontalRule">Линия</button><button type="button" data-cmd="removeFormat">Очистить формат</button><span class="tool-sep"></span><span class="editor-zoom-controls"><button type="button" id="editorZoomOut" aria-label="Уменьшить масштаб">−</button><span id="editorZoomValue">100%</span><button type="button" id="editorZoomIn" aria-label="Увеличить масштаб">＋</button><button type="button" id="editorZoomReset" aria-label="Сбросить масштаб">100%</button></span>
+   </div>
+   <div class="editor-ruler" aria-hidden="true"></div>
+   <div class="editor-workspace"><div class="a4-page">
+    <div class="a4-header" id="editorHeader" contenteditable="true" data-placeholder="Верхний колонтитул"></div>
+    <div class="a4-content" id="editorContent" contenteditable="true" spellcheck="true"><p><br></p></div>
+    <div class="a4-footer" id="editorFooter" contenteditable="true" data-placeholder="Нижний колонтитул"></div>
+   </div></div>
+   <div class="editor-status"><span id="editorWordCount">0 слов</span><span>A4 · армянский текст · локальное сохранение</span><div class="editor-actions"><button class="btn secondary small" id="editorClear">Очистить документ</button></div></div>
+  </div>
+  <p class="editor-warning">Импорт DOCX выполняется прямо в браузере. После редактирования документ можно сохранить в Docturn как HTML или распечатать в PDF. При сложном форматировании исходного DOCX расположение отдельных элементов может измениться; оригинальный файл при этом не перезаписывается.</p>
+ </section>
+ <section class="content page" id="page-settings">
+  <div class="heading"><div><div class="eyebrow">Личное пространство</div><h1>Мой профиль</h1><p class="sub">Ваши данные и настройки хранения в Docturn.</p></div></div>
+  <div class="profile-layout"><div class="panel profile-panel"><div class="profile-card-head"><button type="button" class="avatar profile-avatar avatar-trigger" id="profileAvatar" aria-label="Добавить аватар" title="Добавить аватар">D</button><div><h3>Личные данные</h3><p class="hint">Изменения сохраняются на этом устройстве</p></div></div>
+<input id="avatarFile" class="avatar-file-input" type="file" accept="image/*" aria-label="Выбрать фото аватара">
+<div class="field language-field"><label for="languageSelect">Язык приложения</label><select id="languageSelect">
+ <option value="ru">Русский</option>
+ <option value="en">English</option>
+ <option value="hy">Հայերեն</option>
+</select></div>
+<form id="profileForm" class="form-grid"><div class="field"><label>Ваше имя</label><input id="profileName" placeholder="Например, Нарек"></div><div class="field"><label>Email</label><input id="profileEmail" type="email" placeholder="name@example.com"></div><button class="btn">Сохранить профиль</button></form></div><div class="panel storage-panel"><h3>Хранение данных</h3><p class="sub">Файлы этой демонстрационной версии сохраняются локально в браузере на текущем устройстве.</p><p class="hint">Не загружайте сюда настоящие паспорта, банковские документы или другие конфиденциальные файлы. Для публичного запуска сначала необходимо подключить сервер, авторизацию, шифрование и резервное копирование.</p><button class="btn secondary small" id="exportData">Экспорт списка документов</button></div><div class="panel app-update-panel"><h3>Обновление приложения</h3><p class="sub">Проверьте, доступна ли новая версия Docturn, или перезапустите приложение.</p><div class="update-actions"><button class="btn" id="checkAppUpdate">Проверить обновления</button><button class="btn secondary" id="restartApp">Перезапустить</button></div><p class="hint" id="appUpdateStatus" role="status" aria-live="polite">Версия интерфейса проверяется при запросе.</p></div></div>
+ </section>
+</main>
+</div>
+<div class="modal-back" id="modalBack"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Добавить документ</h2><button class="close" id="modalClose">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DB='docturn-local-v1', STORE='documents';
+let db, docs=[], reminders=[], folders=['Личные документы','Договоры','Финансы','Работа'], currentFilter='all';
+const $=id=>document.getElementById(id);
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE);}
+function saveDoc(d){return new Promise((res,rej)=>{const r=tx('readwrite').put(d);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+function deleteDoc(id){return new Promise((res,rej)=>{const r=tx('readwrite').delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+function getDocs(){return new Promise((res,rej)=>{const r=tx().getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600);}
+function fmtDate(d){const locale=activeLanguage==='hy'?'hy-AM':activeLanguage==='en'?'en-US':'ru-RU';return new Date(d).toLocaleDateString(locale,{day:'2-digit',month:'short',year:'numeric'});}
+function ext(name){return (name.split('.').pop()||'FILE').slice(0,4).toUpperCase();}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalBack').classList.add('open');}
+function closeModal(){$('modalBack').classList.remove('open');if(window.__viewerUrl){URL.revokeObjectURL(window.__viewerUrl);window.__viewerUrl=null;}}
+function confirmDialog(title,message,confirmText='Удалить'){
+ return new Promise(resolve=>{
+  openModal(title,`<div class="confirm-copy">${escapeHTML(message)}</div><div class="confirm-actions"><button type="button" class="btn secondary" id="confirmCancel">Отмена</button><button type="button" class="btn danger" id="confirmAccept">${escapeHTML(confirmText)}</button></div>`);
+  const finish=value=>{closeModal();resolve(value);};
+  $('confirmCancel').onclick=()=>finish(false);$('confirmAccept').onclick=()=>finish(true);
+ });
+}
+function navigate(page,preserveScroll=false){const y=window.scrollY;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if($('crumb'))$('crumb').textContent=({home:'Главная',documents:'Документы',reminders:'Напоминания',templates:'Шаблоны',settings:'Мой профиль'})[page];if(page==='documents')renderDocs();if(page==='reminders')renderReminders();if(preserveScroll)requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'auto'}));else window.scrollTo({top:0,behavior:'auto'});}
+function folderCard(name){const count=docs.filter(d=>d.category===name).length;return `<div class="folder-card"><button class="folder folder-open" data-folder="${escapeHTML(name)}"><div class="folder-icon">📁</div><b>${escapeHTML(name)}</b><small>${filesWord(count)}</small></button><button class="folder-delete" type="button" data-delete-folder="${escapeHTML(name)}" aria-label="${tr3('Удалить категорию','Delete category','Ջնջել կատեգորիան')} ${escapeHTML(((uiTranslations[activeLanguage]||{})[name])||name)}" title="Удалить категорию">×</button></div>`;}
+function docTitle(d){return (d.title&&d.title.trim())||d.name.replace(/\.[^.]+$/,'');}
+function docRow(d){const cat=d.category||(uiTranslations[activeLanguage]?.["Без категории"]||"Без категории");const kb=(d.size/1024).toFixed(d.size<1024?2:0)+' KB';const svg=(inner)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;return `<div class="doc"><div class="doc-main"><div class="doc-head"><b class="doc-title">${escapeHTML(docTitle(d))}</b><button type="button" class="doc-edit" title="Изменить" data-edit-meta="${d.id}">${svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>')}</button></div><div class="doc-meta">${fmtDate(d.added)} · ${escapeHTML(cat)}</div><div class="doc-file"><span class="doc-ext">${escapeHTML(ext(d.name))}</span><span class="doc-filename">${escapeHTML(d.name)}</span><span class="doc-size">· ${kb}</span></div></div><div class="doc-actions"><button type="button" class="icon-btn" title="Открыть" data-open-doc="${d.id}">${svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}<span>Открыть</span></button><button type="button" class="icon-btn" title="Скачать" data-download="${d.id}">${svg('<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>')}<span>Скачать</span></button><button type="button" class="icon-btn danger" title="Удалить" data-delete="${d.id}">${svg('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/>')}<span>Удалить</span></button></div></div>`;}
+function renderHome(){ $('statDocs').textContent=docs.length;$('statFolders').textContent=folders.length;$('statReminders').textContent=reminders.filter(r=>new Date(r.date)>=new Date(new Date().toDateString())).length;$('homeFolders').innerHTML=folders.slice(0,4).map(folderCard).join('');$('recentDocs').innerHTML=docs.length?docs.slice().sort((a,b)=>b.added-a.added).slice(0,4).map(docRow).join(''):`<div class="empty">📂<strong>Пока нет документов</strong><span class="empty-copy">Загрузите первый файл, чтобы начать работу.</span><button class="btn small" id="emptyUpload">Загрузить документ</button></div>`;const n=localStorage.getItem('docturnName')||'';$('welcomeName').textContent=n?', '+escapeHTML(n):'';renderHomeReminders();}
+function renderDocs(){const y=window.scrollY;$('allFolders').innerHTML=folders.map(folderCard).join('');const langDict=uiTranslations[activeLanguage]||{};$('categoryFilter').innerHTML='<option value="all">'+(langDict['Все категории']||'Все категории')+'</option><option value="__uncategorized">'+(langDict['Без категории']||'Без категории')+'</option>'+folders.map(f=>`<option value="${escapeHTML(f)}">${escapeHTML(f)}</option>`).join('');$('categoryFilter').value=(currentFilter==='__uncategorized'||folders.includes(currentFilter))?currentFilter:'all';if(currentFilter!=='__uncategorized'&&!folders.includes(currentFilter))currentFilter='all';const found=filteredDocs();$('allDocs').innerHTML=found.length?found.map(docRow).join(''):`<div class="empty">📄<strong>Документы не найдены</strong>Добавьте файл или измените параметры поиска.</div>`;requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'auto'}));}
+function normalizeSearch(value){return String(value||'').toLocaleLowerCase('ru').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();}
+function filteredDocs(){const q=normalizeSearch($('globalSearch').value);return docs.filter(d=>(currentFilter==='all'||(currentFilter==='__uncategorized'?!d.category:d.category===currentFilter))&&(!q||[d.name,docTitle(d),d.category||(uiTranslations[activeLanguage]?.['Без категории']||'Без категории'),d.description||''].some(v=>normalizeSearch(v).includes(q))));}
+function runSearch(){const q=$('globalSearch').value.trim();if(q){currentFilter='all';if(!$('page-documents').classList.contains('active'))navigate('documents');else renderDocs();}else if($('page-documents').classList.contains('active'))renderDocs();}
+function uploadDialog(){openModal('Загрузить документ',`<form id="uploadForm" class="form-grid"><div class="field"><label>Файл документа</label><label class="file-picker" id="documentPicker"><span class="file-picker-label">Выбрать файл</span><input id="fileInput" type="file" required aria-label="Выбрать документ"></label></div><div class="field"><label>Название документа</label><input id="fileTitle" maxlength="120" placeholder="Например, Паспорт"></div><div class="field"><label>Дата добавления</label><input id="fileDate" type="date"></div><div class="field"><label>Категория (необязательно)</label><select id="fileCategory"><option value="">Без категории</option>${folders.map(f=>`<option value="${escapeHTML(f)}">${escapeHTML(f)}</option>`).join('')}</select></div><div class="field"><label>Описание (необязательно)</label><textarea id="fileDesc" placeholder="Краткое описание документа"></textarea></div><p class="hint">Файл останется в локальном хранилище этого браузера.</p><button class="btn">Сохранить документ</button></form>`);wireFilePicker($('fileInput'));$('fileDate').value=dateInputValue(Date.now());$('fileInput').addEventListener('change',()=>{const f=$('fileInput').files[0];if(f&&!$('fileTitle').value.trim())$('fileTitle').value=f.name.replace(/\.[^.]+$/,'');});$('uploadForm').onsubmit=async e=>{e.preventDefault();const f=$('fileInput').files[0];if(!f)return;await saveDoc({id:crypto.randomUUID(),name:f.name,title:$('fileTitle').value.trim()||f.name.replace(/\.[^.]+$/,''),category:$('fileCategory').value||'',size:f.size,type:f.type,added:parseDateInput($('fileDate').value)||Date.now(),description:$('fileDesc').value,blob:f});docs=await getDocs();closeModal();renderAll();toast('Документ добавлен');};}
+function reminderMarkup(r,index){const dt=new Date(r.date+'T00:00:00');const today=new Date();today.setHours(0,0,0,0);const date=new Date(r.date+'T00:00:00');const overdue=date<today;const nearest=!overdue&&index<3;return `<div class="reminder ${overdue?'overdue':nearest?'nearest':''}"><div class="date-box">${dt.getDate()}<small>${dt.toLocaleDateString(activeLanguage==='hy'?'hy-AM':activeLanguage==='en'?'en-US':'ru-RU',{month:'short'}).replace('.','').toUpperCase()}</small></div><div class="reminder-info"><b>${escapeHTML(r.title)}</b><small>${fmtDate(r.date)}${r.note?' · '+escapeHTML(r.note):''}</small></div>${overdue?'<span class="reminder-status">Просрочено</span>':nearest?'<span class="reminder-status">Скоро</span>':''}<button class="icon-btn" data-reminder-delete="${r.id}" title="Удалить напоминание">×</button></div>`;}
+function sortedReminders(){return reminders.slice().sort((a,b)=>a.date.localeCompare(b.date));}
+function renderHomeReminders(){const today=new Date();today.setHours(0,0,0,0);const list=sortedReminders().filter(r=>new Date(r.date+'T00:00:00')>=today).slice(0,3);$('homeReminders').innerHTML=list.length?list.map((r,i)=>reminderMarkup(r,i)).join(''):'<div class="home-reminder-empty">Нет ближайших напоминаний. Добавьте важную дату, чтобы ничего не пропустить.</div>';}
+function renderReminders(){const list=sortedReminders();$('reminderList').innerHTML=list.length?list.map((r,i)=>reminderMarkup(r,i)).join(''):`<div class="empty">◷<strong>Напоминаний пока нет</strong>Добавьте важную дату, чтобы не забыть о ней.</div>`;}
+function localDateKey(date){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');return `${y}-${m}-${d}`;}
+function daysUntilReminder(dateText){const today=new Date();today.setHours(0,0,0,0);const target=new Date(dateText+'T00:00:00');return Math.round((target-today)/86400000);}
+async function ensureNotificationPermission(){if(window.AndroidDocturn){try{if(AndroidDocturn.hasNotificationPermission())return true;AndroidDocturn.requestNotificationPermission();return false;}catch(e){return false;}}if(!('Notification' in window))return false;if(Notification.permission==='granted')return true;if(Notification.permission==='denied')return false;try{return await Notification.requestPermission()==='granted';}catch(e){return false;}}
+async function notifyUpcomingReminders(){if(!('Notification' in window)||Notification.permission!=='granted')return;const sent=JSON.parse(localStorage.getItem('docturnReminderNotices')||'{}');let changed=false;for(const r of reminders){const days=daysUntilReminder(r.date);if(days!==3&&days!==1)continue;const key=r.id+':'+days;if(sent[key])continue;const title=days===3?'Напоминание через 3 дня':'Напоминание завтра';const body=`${r.title}${r.note?' · '+r.note:''} — ${fmtDate(r.date)}`;try{if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,{body,tag:'docturn-'+key,icon:'./icon-192.png',badge:'./icon-192.png',data:{reminderId:r.id}});}else{new Notification(title,{body,tag:'docturn-'+key});}sent[key]=Date.now();changed=true;}catch(error){console.warn('Docturn notification failed:',error);}}if(changed)localStorage.setItem('docturnReminderNotices',JSON.stringify(sent));}
+function reminderDialog(){openModal('Новое напоминание',`<form id="remForm" class="form-grid"><div class="field"><label>Название события</label><input id="remTitle" required placeholder="Например, окончание договора"></div><div class="field"><label>Дата</label><input id="remDate" type="date" required min="${localDateKey(new Date())}"></div><div class="field"><label>Комментарий</label><input id="remNote" placeholder="Необязательно"></div><p class="hint">Можно включить уведомления за 3 дня и за 1 день. Разрешение Android будет запрошено при сохранении.</p><button class="btn">Сохранить напоминание</button></form>`);$('remForm').onsubmit=async e=>{e.preventDefault();const permission=await ensureNotificationPermission();const newReminder={id:crypto.randomUUID(),title:$('remTitle').value,date:$('remDate').value,note:$('remNote').value};reminders.push(newReminder);localStorage.setItem('docturnReminders',JSON.stringify(reminders));if(window.AndroidDocturn){try{AndroidDocturn.scheduleReminder(newReminder.id,newReminder.title,newReminder.note,newReminder.date);}catch(err){console.warn('Native reminder scheduling failed:',err);}}closeModal();renderAll();renderReminders();if(permission)toast('Напоминание создано · уведомления включены');else toast('Напоминание создано · разрешите уведомления в настройках Android');await notifyUpcomingReminders();};}
+function renderAll(){renderHome();if($('page-documents').classList.contains('active'))renderDocs();}
+
+const hyTemplates=[
+{id:'application',name:'Ընդհանուր դիմում',category:'Դիմումներ',desc:'Դիմում կազմակերպությանը կամ իրավասու անձին՝ ընդհանուր հարցով։',body:`<p style="text-align:right">Ում՝ ______________________________<br>Պաշտոն՝ ___________________________<br>Ումից՝ _____________________________<br>Հասցե՝ _____________________________<br>Հեռախոս՝ ___________________________</p><h2 style="text-align:center">ԴԻՄՈՒՄ</h2><p>Խնդրում եմ ____________________________________________________________։</p><p>Հիմնավորում՝ ___________________________________________________________։</p><p>Կից ներկայացնում եմ՝ _________________________________________________։</p><p>Ամսաթիվ՝ «___» ____________ 20___ թ.</p><p>Ստորագրություն՝ __________________</p>`},
+{id:'leave',name:'Արձակուրդ տրամադրելու դիմում',category:'Դիմումներ',desc:'Աշխատանքային արձակուրդ խնդրելու նախնական ձևանմուշ։',body:`<p style="text-align:right">Տնօրենին՝ __________________________<br>Աշխատակցից՝ _______________________</p><h2 style="text-align:center">ԴԻՄՈՒՄ</h2><p>Խնդրում եմ տրամադրել ինձ ամենամյա վճարովի արձակուրդ՝ սկսած «___» ____________ 20___ թ.-ից մինչև «___» ____________ 20___ թ.՝ ______ օր տևողությամբ։</p><p>Ամսաթիվ՝ «___» ____________ 20___ թ.</p><p>Ստորագրություն՝ __________________</p>`},
+{id:'resignation',name:'Աշխատանքից ազատման դիմում',category:'Դիմումներ',desc:'Աշխատանքային պայմանագիրը աշխատողի նախաձեռնությամբ լուծելու դիմումի նախագիծ։',body:`<div style="width:100%;text-align:right;line-height:1.55;margin-bottom:34px"><p style="text-align:right;margin-bottom:4px">«________________________» ՍՊԸ-ի տնօրենին</p><p style="text-align:right;margin-bottom:4px">Պարոն / Տիկին ____________________-ին</p><p style="text-align:right;margin-bottom:4px">Աշխատող՝ __________________________</p><p style="text-align:right;margin-bottom:4px">Պաշտոն՝ ___________________________</p></div><h2 style="text-align:center;margin:0 0 28px;font-size:16pt">Դ Ի Մ ՈՒ Մ</h2><p style="text-align:justify;text-indent:1.25cm;margin-bottom:16px">Խնդրում եմ իմ նախաձեռնությամբ լուծել իմ և «________________________» կազմակերպության միջև կնքված աշխատանքային պայմանագիրը՝ Հայաստանի Հանրապետության աշխատանքային օրենսգրքով սահմանված կարգով և ժամկետներում։</p><p style="text-align:justify;text-indent:1.25cm;margin-bottom:16px">Խնդրում եմ աշխատանքային հարաբերությունների դադարեցման օրը կատարել ինձ հասանելիք վերջնահաշվարկը և տրամադրել օրենքով նախատեսված անհրաժեշտ փաստաթղթերը։</p><p style="text-align:justify;text-indent:1.25cm;margin-bottom:30px">Աշխատանքային հարաբերությունների դադարեցման ցանկալի ամսաթիվը՝ «___» ____________ 20___ թ.։</p><table style="width:100%;border:0;margin-top:38px"><tbody><tr><td style="border:0;width:50%;padding:4px 0">Ամսաթիվ՝ «___» ____________ 20___ թ.</td><td style="border:0;text-align:right;padding:4px 0">Ստորագրություն՝ ______________</td></tr><tr><td style="border:0;padding:4px 0"> </td><td style="border:0;text-align:right;padding:4px 0">Անուն, ազգանուն՝ ______________</td></tr></tbody></table><p style="font-size:10pt;color:#555;margin-top:28px;text-align:left">Նշում․ մինչև ներկայացնելը ճշտեք աշխատանքից ազատման ծանուցման ժամկետն ու կարգը՝ ըստ ձեր աշխատանքային պայմանագրի և գործող օրենսդրության։</p>`},
+{id:'municipality',name:'Դիմում համայնքապետարան',category:'Պաշտոնական գրություններ',desc:'Համայնքի ղեկավարին կամ աշխատակազմին ուղղված դիմում։',body:`<p style="text-align:right">ՀՀ __________________ համայնքի ղեկավարին<br>Դիմող՝ _____________________________<br>Բնակության հասցե՝ __________________<br>Հեռախոս՝ ___________________________</p><h2 style="text-align:center">ԴԻՄՈՒՄ</h2><p>Խնդրում եմ քննարկել հետևյալ հարցը՝ ______________________________________։</p><p>Հարցի մանրամասները՝ __________________________________________________։</p><p>Խնդրանք / առաջարկվող լուծում՝ _________________________________________։</p><p>Կից փաստաթղթեր՝ ______________________________________________________։</p><p>Ամսաթիվ՝ «___» ____________ 20___ թ.</p><p>Ստորագրություն՝ __________________</p>`},
+{id:'complaint',name:'Բողոք / դիմում-բողոք',category:'Պաշտոնական գրություններ',desc:'Փաստերի և պահանջի շարադրման ընդհանուր կառուցվածք։',body:`<p style="text-align:right">Ում՝ _______________________________<br>Դիմող՝ _____________________________<br>Հասցե և կապ՝ _______________________</p><h2 style="text-align:center">ԲՈՂՈՔ</h2><p>Բողոքի առարկան՝ ______________________________________________________։</p><p>Փաստական հանգամանքները՝ _____________________________________________։</p><p>Իմ իրավունքների կամ օրինական շահերի խախտման նկարագրությունը՝ ____________։</p><p>Խնդրում եմ՝ ___________________________________________________________։</p><p>Կից ապացույցներ՝ ______________________________________________________։</p><p>Ամսաթիվ՝ «___» ____________ 20___ թ.</p><p>Ստորագրություն՝ __________________</p>`},
+{id:'employment',name:'Աշխատանքային պայմանագիր',category:'Պայմանագրեր',desc:'Կողմերի, աշխատանքի պայմանների և վարձատրության բաժիններով նախագիծ։',body:`<h2 style="text-align:center">ԱՇԽԱՏԱՆՔԱՅԻՆ ՊԱՅՄԱՆԱԳԻՐ</h2><p>ք. ____________________ «___» ____________ 20___ թ.</p><p>Գործատու՝ __________________________, ի դեմս __________________________, մի կողմից, և աշխատող՝ __________________________, մյուս կողմից, կնքեցին սույն պայմանագիրը հետևյալի մասին։</p><h3>1. Պայմանագրի առարկան</h3><p>1.1. Աշխատողն ընդունվում է __________________ պաշտոնում։ Աշխատանքի վայրը՝ __________________։</p><h3>2. Աշխատանքային պայմանները</h3><p>2.1. Աշխատանքային ռեժիմը՝ __________________։ Աշխատանքային գործառույթները՝ __________________։</p><h3>3. Աշխատավարձ և վճարումներ</h3><p>3.1. Աշխատավարձի չափը և վճարման կարգը՝ __________________։</p><h3>4. Կողմերի իրավունքներն ու պարտականությունները</h3><p>4.1. Գործատուի պարտականությունները՝ __________________։<br>4.2. Աշխատողի պարտականությունները՝ __________________։</p><h3>5. Պայմանագրի գործողության ժամկետը և լուծումը</h3><p>5.1. Պայմանագրի ժամկետը՝ __________________։ Լուծման հիմքերն ու կարգը որոշվում են ՀՀ օրենսդրությամբ և սույն պայմանագրով։</p><h3>6. Կողմերի տվյալներն ու ստորագրությունները</h3><p>Գործատու՝ __________________________<br>Աշխատող՝ __________________________</p>`},
+{id:'lease',name:'Անշարժ գույքի վարձակալության պայմանագիր',category:'Պայմանագրեր',desc:'Գույքի, վարձավճարի, ժամկետի և հանձնման պայմանների նախագիծ։',body:`<h2 style="text-align:center">ՎԱՐՁԱԿԱԼՈՒԹՅԱՆ ՊԱՅՄԱՆԱԳԻՐ</h2><p>ք. ____________________ «___» ____________ 20___ թ.</p><p>Վարձատու՝ __________________________ և վարձակալ՝ __________________________ կնքեցին սույն պայմանագիրը։</p><h3>1. Պայմանագրի առարկան</h3><p>1.1. Վարձատուն վարձակալին տրամադրում է հետևյալ անշարժ գույքը՝ հասցե __________________, կադաստրային ծածկագիր __________________։</p><h3>2. Ժամկետ և վարձավճար</h3><p>2.1. Վարձակալության ժամկետը՝ __________________։<br>2.2. Ամսական վարձավճարը՝ __________________ ՀՀ դրամ։ Վճարման օրը և եղանակը՝ __________________։</p><h3>3. Կողմերի պարտականությունները</h3><p>Վարձատու՝ __________________։ Վարձակալ՝ __________________։ Կոմունալ վճարումներ՝ __________________։</p><h3>4. Գույքի հանձնում և վերադարձ</h3><p>Գույքի հանձնման վիճակը և վերադարձման կարգը՝ __________________։</p><h3>5. Վեճերի լուծում և այլ պայմաններ</h3><p>Կիրառելի իրավունքը՝ Հայաստանի Հանրապետության օրենսդրություն։ Այլ պայմաններ՝ __________________։</p><p>Կողմերի տվյալներն ու ստորագրությունները՝<br>Վարձատու՝ __________________ Վարձակալ՝ __________________</p>`},
+{id:'services',name:'Ծառայությունների մատուցման պայմանագիր',category:'Պայմանագրեր',desc:'Ծառայության նկարագրության, գնի, ժամկետի և ընդունման բաժիններով։',body:`<h2 style="text-align:center">ԾԱՌԱՅՈՒԹՅՈՒՆՆԵՐԻ ՄԱՏՈՒՑՄԱՆ ՊԱՅՄԱՆԱԳԻՐ</h2><p>ք. ____________________ «___» ____________ 20___ թ.</p><p>Պատվիրատու՝ __________________ և կատարող՝ __________________ կնքեցին սույն պայմանագիրը։</p><h3>1. Ծառայության առարկան և ծավալը</h3><p>Կատարողը պարտավորվում է մատուցել հետևյալ ծառայությունները՝ __________________։</p><h3>2. Ժամկետները և արդյունքի հանձնումը</h3><p>Մեկնարկ՝ __________։ Ավարտ՝ __________։ Ընդունման կարգ՝ __________________։</p><h3>3. Գին և վճարման կարգ</h3><p>Պայմանագրի գինը՝ __________ ՀՀ դրամ։ Վճարման փուլերը՝ __________________։</p><h3>4. Կողմերի պատասխանատվությունը</h3><p>Կողմերի պատասխանատվությունը և անհաղթահարելի ուժի պայմանները՝ __________________։</p><h3>5. Վերջնական դրույթներ</h3><p>Պայմանագիրը կարգավորվում է ՀՀ օրենսդրությամբ։ Վեճերը լուծվում են օրենքով սահմանված կարգով։</p><p>Պատվիրատու՝ __________________ Կատարող՝ __________________</p>`},
+{id:'act',name:'Հանձնման-ընդունման ակտ',category:'Աշխատանք և բիզնես',desc:'Աշխատանքի, ծառայության կամ գույքի հանձնման փաստը հաստատելու ձև։',body:`<h2 style="text-align:center">ՀԱՆՁՆՄԱՆ-ԸՆԴՈՒՆՄԱՆ ԱԿՏ</h2><p>ք. ____________________ «___» ____________ 20___ թ.</p><p>Մենք՝ ստորև ստորագրողներս՝ հանձնող __________________ և ընդունող __________________, կազմեցինք սույն ակտը հետևյալի մասին։</p><p>Հանձնվող աշխատանքի / ծառայության / գույքի նկարագրությունը՝ ________________։</p><p>Քանակը և վիճակը՝ _____________________________________________________։</p><p>Դիտողություններ՝ ______________________________________________________։</p><p>Կողմերը հաստատում են, որ _____________________________________________։</p><p>Հանձնող՝ __________________ Ընդունող՝ __________________</p>`},
+{id:'power',name:'Լիազորագիր',category:'Աշխատանք և բիզնես',desc:'Ներկայացուցչության լիազորությունների նկարագրման նախագիծ։',body:`<h2 style="text-align:center">ԼԻԱԶՈՐԱԳԻՐ</h2><p>ք. ____________________ «___» ____________ 20___ թ.</p><p>Ես՝ __________________________, ծնված՝ ____________, անձը հաստատող փաստաթուղթ՝ __________________, բնակության հասցե՝ __________________, սույնով լիազորում եմ __________________________-ին՝ անձը հաստատող փաստաթուղթ՝ __________________, իմ անունից կատարել հետևյալ գործողությունները՝ __________________։</p><p>Լիազորագրի գործողության ժամկետը՝ __________________։ Վերալիազորման իրավունք՝ այո / ոչ։</p><p>Ստորագրություն՝ __________________</p><p>Նշում․ որոշ լիազորությունների համար կարող է պահանջվել նոտարական վավերացում կամ օրենքով սահմանված այլ ձև։</p>`}
+];
+let currentEditorId=null;
+const templateNames={
+ application:{ru:'Общее заявление',en:'General application'},
+ leave:{ru:'Заявление на отпуск',en:'Leave request'},
+ resignation:{ru:'Заявление об увольнении',en:'Resignation letter'},
+ municipality:{ru:'Заявление в муниципалитет',en:'Application to the municipality'},
+ complaint:{ru:'Жалоба / обращение',en:'Complaint / appeal'},
+ employment:{ru:'Трудовой договор',en:'Employment contract'},
+ lease:{ru:'Договор аренды недвижимости',en:'Real estate lease agreement'},
+ services:{ru:'Договор оказания услуг',en:'Service agreement'},
+ act:{ru:'Акт приёма-передачи',en:'Handover and acceptance act'},
+ power:{ru:'Доверенность',en:'Power of attorney'}
+};
+function templateTitle(t){return templateNames[t.id]?.[activeLanguage]||t.name;}
+const templateDescs={
+ application:{ru:'Заявление в организацию или уполномоченному лицу по общему вопросу.',en:'An application to an organization or an authorized person on a general matter.'},
+ leave:{ru:'Предварительный образец заявления на трудовой отпуск.',en:'A draft template for requesting annual leave.'},
+ resignation:{ru:'Проект заявления о расторжении трудового договора по инициативе работника.',en:'A draft resignation letter ending the employment contract at the employee’s initiative.'},
+ municipality:{ru:'Заявление на имя главы общины или сотрудников муниципалитета.',en:'An application addressed to the head of the community or municipal staff.'},
+ complaint:{ru:'Общая структура изложения фактов и требования.',en:'A general structure for stating the facts and the demand.'},
+ employment:{ru:'Проект с разделами о сторонах, условиях работы и оплате труда.',en:'A draft with sections on the parties, working conditions, and pay.'},
+ lease:{ru:'Проект с условиями об имуществе, арендной плате, сроке и передаче.',en:'A draft covering the property, rent, term, and handover conditions.'},
+ services:{ru:'С разделами об описании услуги, цене, сроке и приёмке.',en:'With sections on the service description, price, term, and acceptance.'},
+ act:{ru:'Форма подтверждения факта передачи работы, услуги или имущества.',en:'A form confirming the handover of work, a service, or property.'},
+ power:{ru:'Проект с описанием полномочий представителя.',en:'A draft describing the representative’s powers.'}
+};
+function templateDesc(t){return templateDescs[t.id]?.[activeLanguage]||t.desc;}
+function filesWord(n){
+ if(activeLanguage==='en')return n+' '+(n===1?'file':'files');
+ if(activeLanguage==='hy')return n+' ֆայլ';
+ const a=n%10,b=n%100;return n+' '+((a===1&&b!==11)?'файл':(a>=2&&a<=4&&(b<10||b>=20))?'файла':'файлов');
+}
+function templateCategoryTitle(category){
+ const labels={
+  'Դիմումներ':{ru:'Заявления',en:'Applications',hy:'Դիմումներ'},
+  'Պայմանագրեր':{ru:'Договоры',en:'Contracts',hy:'Պայմանագրեր'},
+  'Աշխատանք և բիզնես':{ru:'Работа и бизнес',en:'Work & business',hy:'Աշխատանք և բիզնես'},
+  'Պաշտոնական գրություններ':{ru:'Официальные обращения',en:'Official letters',hy:'Պաշտոնական գրություններ'}
+ };
+ return labels[category]?.[activeLanguage]||category;
+}
+function renderTemplateCatalog(){
+ const q=($('templateSearch')?.value||'').toLocaleLowerCase();
+ const cat=$('templateCategory')?.value||'all';
+ const list=hyTemplates.filter(t=>(cat==='all'||t.category===cat)&&(!q||(t.name+' '+templateTitle(t)+' '+t.desc+' '+templateDesc(t)).toLocaleLowerCase().includes(q)));
+ $('templateCatalog').innerHTML=list.map(t=>`<article class="template studio-template"><div class="template-meta">${escapeHTML(templateCategoryTitle(t.category))}</div><b>${escapeHTML(templateTitle(t))}</b><p class="template-desc">${escapeHTML(templateDesc(t))}</p><button class="btn secondary small" data-template-id="${t.id}">${activeLanguage==='en'?'Open in editor':activeLanguage==='hy'?'Բացել խմբագրիչում':'Открыть в редакторе'}</button></article>`).join('')||`<div class="empty">${activeLanguage==='en'?'No templates found.':activeLanguage==='hy'?'Ձևանմուշներ չեն գտնվել։':'Шаблоны не найдены.'}</div>`;
+}
+function openEditor(name,html,id=null,header='',footer=''){
+ currentEditorId=id;
+ $('editorName').value=name||'Новый документ';
+ $('editorContent').innerHTML=html||'<p><br></p>';
+ $('editorHeader').innerHTML=header||'';
+ $('editorFooter').innerHTML=footer||'';
+ $('editorContent').removeAttribute('inputmode');
+ updateEditorCount();applyEditorZoom(1);navigate('editor');
+}
+
+function updateEditorCount(){const txt=$('editorContent')?.innerText||'';const n=txt.trim()?txt.trim().split(/\s+/).length:0;$('editorWordCount').textContent=n+(activeLanguage==='en'?(n===1?' word':' words'):activeLanguage==='hy'?' բառ':' слов');}
+function editorHTML(){return '<!doctype html><html lang="hy"><head><meta charset="utf-8"><title>'+escapeHTML($('editorName').value)+'</title><style>body{font-family:"Times New Roman";font-size:14pt;line-height:1.45;margin:25mm 22mm}.doc-header{font:9pt Arial;color:#666;border-bottom:1px solid #eee;padding-bottom:7px;margin-bottom:22px}.doc-footer{font:9pt Arial;color:#666;border-top:1px solid #eee;padding-top:7px;text-align:center;margin-top:22px}h2{text-align:center}table{border-collapse:collapse;width:100%}td,th{border:1px solid #555;padding:6px}.page-break{break-before:page;page-break-before:always;height:1px}</style></head><body><header class="doc-header">'+$('editorHeader').innerHTML+'</header><main>'+$('editorContent').innerHTML+'</main><footer class="doc-footer">'+$('editorFooter').innerHTML+'</footer></body></html>';}
+async function saveEditorDocument(){const name=($('editorName').value.trim()||'Անվերնագիր փաստաթուղթ');const blob=new Blob([editorHTML()],{type:'text/html;charset=utf-8'});const prev=currentEditorId?docs.find(x=>x.id===currentEditorId):null;const doc={id:currentEditorId||crypto.randomUUID(),name:name.endsWith('.html')?name:name+'.html',title:prev?prev.title:undefined,category:prev?prev.category:(activeLanguage==='en'?'Created documents':activeLanguage==='hy'?'Ստեղծված փաստաթղթեր':'Созданные документы'),size:blob.size,type:blob.type,added:prev?prev.added:Date.now(),description:prev?prev.description:'Docturn խմբագրիչում ստեղծված փաստաթուղթ',blob};await saveDoc(doc);currentEditorId=doc.id;docs=await getDocs();renderAll();toast('Փաստաթուղթը պահպանվել է');}
+async function openSavedEditor(id){
+ const d=docs.find(x=>x.id===id);if(!d||!d.blob)return;
+ try{
+  const source=await d.blob.text();
+  const parsed=cleanImportedHtml(source);
+  openEditor(d.name.replace(/\.html$/i,''),parsed.html,id,parsed.header,parsed.footer);
+ }catch(err){console.error(err);toast(activeLanguage==='en'?'Could not open document':activeLanguage==='hy'?'Չհաջողվեց բացել փաստաթուղթը':'Не удалось открыть документ');}
+}
+function cleanImportedHtml(html){
+ const parsed=new DOMParser().parseFromString(html,'text/html');
+ parsed.querySelectorAll('script,style,meta,link,iframe,object,embed').forEach(el=>el.remove());
+ const main=parsed.querySelector('main')||parsed.querySelector('[role="main"]')||parsed.body;
+ main.querySelectorAll('*').forEach(el=>{
+   [...el.attributes].forEach(a=>{
+     if(/^on/i.test(a.name))el.removeAttribute(a.name);
+     if(['href','src','xlink:href'].includes(a.name.toLowerCase()) && /^\s*javascript:/i.test(a.value))el.removeAttribute(a.name);
+     if(a.name==='style')el.setAttribute('style',a.value.replace(/position\s*:\s*fixed/gi,''));
+   });
+ });
+ return {html:main.innerHTML||'<p><br></p>',header:parsed.querySelector('.doc-header')?.innerHTML||'',footer:parsed.querySelector('.doc-footer')?.innerHTML||''};
+}
+function rtfToHtml(text){
+ let value=text.replace(/\\par[d]?/g,'</p><p>').replace(/\\tab/g,'&emsp;').replace(/\\'[0-9a-f]{2}/gi,'');
+ value=value.replace(/\\[a-z]+-?\d* ?/gi,'').replace(/[{}]/g,'').replace(/\\\\/g,'\\');
+ return '<p>'+value.replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r?\n/g,'<br>')+'</p>';
+}
+async function loadMammoth(){
+ if(window.mammoth)return window.mammoth;
+ if(window.__docturnMammothLoading)return window.__docturnMammothLoading;
+ window.__docturnMammothLoading=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js';
+  script.onload=()=>window.mammoth?resolve(window.mammoth):reject(new Error('DOCX reader unavailable'));
+  script.onerror=()=>reject(new Error('Could not load DOCX reader'));
+  document.head.appendChild(script);
+ });
+ return window.__docturnMammothLoading;
+}
+async function importDocumentFile(file){
+ if(!file)return;
+ const ext=file.name.split('.').pop().toLowerCase();
+ try{
+  let imported={html:'',header:'',footer:''};
+  if(ext==='docx'){
+   const mammoth=await loadMammoth();
+   const result=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});
+   imported=cleanImportedHtml('<main>'+result.value+'</main>');
+   if(result.messages?.length)console.info('DOCX import notes:',result.messages);
+  }else if(ext==='html'||ext==='htm'){
+   imported=cleanImportedHtml(await file.text());
+  }else if(ext==='txt'){
+   const text=await file.text();
+   imported.html=text.split(/\r?\n/).map(line=>'<p>'+escapeHTML(line||' ')+'</p>').join('');
+  }else if(ext==='rtf'){
+   imported.html=rtfToHtml(await file.text());
+  }else if(ext==='doc'){
+   toast(activeLanguage==='en'?'Legacy .doc is not supported. Save it as .docx first.':activeLanguage==='hy'?'Հին .doc ձևաչափը չի աջակցվում։ Նախ պահպանեք որպես .docx։':'Старый формат .doc не поддерживается. Сначала сохраните файл как .docx.');
+   return;
+  }else return;
+  openEditor(file.name.replace(/\.[^.]+$/,''),imported.html,null,imported.header,imported.footer);
+  toast(activeLanguage==='en'?'Document opened in editor':activeLanguage==='hy'?'Փաստաթուղթը բացվել է խմբագրիչում':'Документ открыт в редакторе');
+ }catch(error){
+  console.error('Document import failed:',error);
+  toast(activeLanguage==='en'?'Could not import this file. Check the format or internet connection.':activeLanguage==='hy'?'Չհաջողվեց ներմուծել ֆայլը։ Ստուգեք ձևաչափը կամ ինտերնետ կապը։':'Не удалось импортировать файл. Проверьте формат и подключение к интернету.');
+ }
+}
+function downloadEditor(){const blob=new Blob([editorHTML()],{type:'text/html;charset=utf-8'});const name=(($('editorName').value.trim()||'document').replace(/[\\/:*?"<>|]/g,'_'))+'.html';saveBlobToDevice(blob,name,'text/html');}
+$('templateSearch').addEventListener('input',renderTemplateCatalog);$('templateCategory').addEventListener('change',renderTemplateCatalog);
+$('templateCatalog').addEventListener('click',e=>{const b=e.target.closest('[data-template-id]');if(!b)return;const t=hyTemplates.find(x=>x.id===b.dataset.templateId);if(t)openEditor(templateTitle(t),t.body);});
+$('blankDocument').addEventListener('click',()=>openEditor(activeLanguage==='en'?'Untitled document':activeLanguage==='hy'?'Անվերնագիր փաստաթուղթ':'Новый документ','<p><br></p>'));
+$('backToTemplates').addEventListener('click',()=>navigate('templates'));
+$('openDocument').addEventListener('click',()=>$('documentImportInput').click());
+$('documentImportInput').addEventListener('change',async e=>{const file=e.target.files?.[0];if(file)await importDocumentFile(file);e.target.value='';});
+let editorZoom=1, pinchStartDistance=0, pinchStartZoom=1;
+function applyEditorZoom(value){editorZoom=Math.max(.55,Math.min(1.8,value));const page=document.querySelector('.a4-page');if(page)page.style.zoom=String(editorZoom);const label=Math.round(editorZoom*100)+'%';if($('editorZoomValue'))$('editorZoomValue').textContent=label;if($('editorZoomReset'))$('editorZoomReset').textContent=label;}
+function touchDistance(touches){const dx=touches[0].clientX-touches[1].clientX,dy=touches[0].clientY-touches[1].clientY;return Math.hypot(dx,dy);}
+$('editorZoomIn').addEventListener('click',()=>applyEditorZoom(editorZoom+.1));
+$('editorZoomOut').addEventListener('click',()=>applyEditorZoom(editorZoom-.1));
+$('editorZoomReset').addEventListener('click',()=>applyEditorZoom(1));
+const editorWorkspace=document.querySelector('.editor-workspace');
+editorWorkspace.addEventListener('touchstart',e=>{if(e.touches.length===2){pinchStartDistance=touchDistance(e.touches);pinchStartZoom=editorZoom;}},{passive:true});
+editorWorkspace.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinchStartDistance>0){e.preventDefault();applyEditorZoom(pinchStartZoom*(touchDistance(e.touches)/pinchStartDistance));}},{passive:false});
+editorWorkspace.addEventListener('touchend',e=>{if(e.touches.length<2)pinchStartDistance=0;},{passive:true});
+$('editorContent').addEventListener('input',updateEditorCount);
+/* Клавиатура открывается только по касанию самого документа.
+   Кнопки панели инструментов применяют форматирование с inputmode="none",
+   поэтому экранная клавиатура не появляется. */
+function editorFormat(action){
+ const ed=$('editorContent');
+ if(document.activeElement!==ed){ed.setAttribute('inputmode','none');ed.focus({preventScroll:true});}
+ action();
+ updateEditorCount();
+}
+$('editorContent').addEventListener('pointerdown',()=>{
+ const ed=$('editorContent');
+ if(ed.getAttribute('inputmode')==='none'){
+  ed.removeAttribute('inputmode');
+  if(document.activeElement===ed)ed.blur();
+ }
+});
+document.querySelector('.editor-tools').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault();});
+document.querySelector('.editor-tools').addEventListener('click',e=>{const b=e.target.closest('[data-cmd]');if(!b)return;editorFormat(()=>document.execCommand(b.dataset.cmd,false,null));});
+$('editorFont').addEventListener('change',e=>editorFormat(()=>document.execCommand('fontName',false,e.target.value)));
+$('editorSize').addEventListener('change',e=>editorFormat(()=>document.execCommand('fontSize',false,e.target.value)));
+$('editorBlock').addEventListener('change',e=>editorFormat(()=>document.execCommand('formatBlock',false,e.target.value)));
+
+/* ===== Document title/date editing ===== */
+function dateInputValue(ts){const d=new Date(ts);const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());}
+function parseDateInput(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||''))return 0;const t=new Date(v+'T12:00:00').getTime();return Number.isFinite(t)?t:0;}
+function editDocMeta(id){
+ const d=docs.find(x=>x.id===id);if(!d)return;
+ openModal(tr3('Изменить документ','Edit document','Խմբագրել փաստաթուղթը'),`<form id="metaForm" class="form-grid"><div class="field"><label>${tr3('Название документа','Document title','Փաստաթղթի անվանումը')}</label><input id="metaTitle" maxlength="120" required value="${escapeHTML(docTitle(d))}"></div><div class="field"><label>${tr3('Дата добавления','Date added','Ավելացման ամսաթիվ')}</label><input id="metaDate" type="date" value="${dateInputValue(d.added)}" required></div><p class="hint">${tr3('Файл','File','Ֆայլ')}: ${escapeHTML(d.name)}</p><button class="btn">${tr3('Сохранить','Save','Պահպանել')}</button></form>`);
+ $('metaForm').onsubmit=async e=>{e.preventDefault();const t=$('metaTitle').value.trim();const ts=parseDateInput($('metaDate').value);if(!t||!ts)return;d.title=t;d.added=ts;await saveDoc(d);docs=await getDocs();closeModal();renderAll();toast(tr3('Сохранено','Saved','Պահպանվեց'));};
+}
+
+/* ===== Common helpers: language, file saving/opening ===== */
+function tr3(ru,en,hy){return activeLanguage==='en'?en:activeLanguage==='hy'?hy:ru;}
+function mimeFromName(name){
+ const e=(String(name).split('.').pop()||'').toLowerCase();
+ return ({pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',ppt:'application/vnd.ms-powerpoint',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',txt:'text/plain',rtf:'application/rtf',html:'text/html',htm:'text/html',json:'application/json',csv:'text/csv',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml',zip:'application/zip'})[e]||'application/octet-stream';
+}
+function blobToBase64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]||'');r.onerror=()=>reject(r.error);r.readAsDataURL(blob);});}
+const docturnIsMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+async function saveBlobToDevice(blob,name,type){
+ if(!blob){toast(tr3('Файл не найден','File not found','Ֆայլը չի գտնվել'));return false;}
+ type=type||blob.type||mimeFromName(name);
+ // 1) Android app (WebView): native save into Downloads/Docturn
+ if(window.AndroidDocturn&&typeof AndroidDocturn.saveFile==='function'){
+  try{
+   const ok=AndroidDocturn.saveFile(name,type,await blobToBase64(blob));
+   if(ok){toast(tr3('Сохранено: Загрузки/Docturn','Saved: Downloads/Docturn','Պահպանվեց՝ Ներբեռնումներ/Docturn'));return true;}
+  }catch(err){console.warn('Native save failed:',err);}
+ }
+ // 2) Phones/browsers with share sheet: "Save to device", send, open in app
+ if(docturnIsMobile&&navigator.share&&navigator.canShare){
+  try{
+   const file=new File([blob],name,{type});
+   if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return true;}
+  }catch(err){if(err&&err.name==='AbortError')return false;console.warn('Share failed:',err);}
+ }
+ // 3) Regular browser download
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),8000);
+ toast(tr3('Скачивание начато','Download started','Ներբեռնումը սկսվեց'));
+ return true;
+}
+async function openStoredDoc(id){
+ const d=docs.find(x=>x.id===id);
+ if(!d||!d.blob){toast(tr3('Файл не найден','File not found','Ֆայլը չի գտնվել'));return;}
+ const e=(d.name.split('.').pop()||'').toLowerCase();
+ const type=d.type||d.blob.type||mimeFromName(d.name);
+ if(e==='html'||e==='htm'||type==='text/html'){await openSavedEditor(id);return;}
+ if(['docx','txt','rtf'].includes(e)){await importDocumentFile(new File([d.blob],d.name,{type}));return;}
+ if(type.startsWith('image/')){
+  if(window.__viewerUrl)URL.revokeObjectURL(window.__viewerUrl);
+  window.__viewerUrl=URL.createObjectURL(d.blob);
+  openModal(d.name,`<div class="doc-viewer"><img src="${window.__viewerUrl}" alt=""></div><div class="viewer-actions"><button type="button" class="btn" data-download="${d.id}">${tr3('Скачать','Download','Ներբեռնել')}</button></div>`);
+  return;
+ }
+ // PDF and everything else: open in an installed app
+ if(window.AndroidDocturn&&typeof AndroidDocturn.openFile==='function'){
+  try{if(AndroidDocturn.openFile(d.name,type,await blobToBase64(d.blob)))return;}catch(err){console.warn('Native open failed:',err);}
+ }
+ if(!docturnIsMobile){
+  const url=URL.createObjectURL(d.blob);window.open(url,'_blank');setTimeout(()=>URL.revokeObjectURL(url),60000);return;
+ }
+ await saveBlobToDevice(d.blob,d.name,type);
+}
+
+/* ===== Table dialog (replaces prompt) ===== */
+function tableDialog(){
+ const ed=$('editorContent');
+ const sel=window.getSelection();
+ const savedRange=(sel&&sel.rangeCount&&ed.contains(sel.getRangeAt(0).commonAncestorContainer))?sel.getRangeAt(0).cloneRange():null;
+ const st={rows:3,cols:3,tab:'rows'};
+ const lim={rows:[1,20],cols:[1,10]};
+ const svg=(inner)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+ const iconRows=svg('<rect x="9" y="3" width="12" height="5" rx="1.5"/><rect x="9" y="9.5" width="12" height="5" rx="1.5"/><rect x="9" y="16" width="12" height="5" rx="1.5"/><path d="M4 3v17M1.8 17l2.2 3 2.2-3"/>');
+ const iconCols=svg('<rect x="3" y="9" width="5" height="12" rx="1.5"/><rect x="9.5" y="9" width="5" height="12" rx="1.5"/><rect x="16" y="9" width="5" height="12" rx="1.5"/><path d="M3 4h17M17 1.8l3 2.2-3 2.2"/>');
+ openModal(tr3('Вставить таблицу','Insert table','Տեղադրել աղյուսակ'),`<div class="tbl-dialog">
+  <div class="tbl-tabs" role="tablist">
+   <button type="button" class="tbl-tab" data-tab="rows" role="tab">${iconRows}<span>${tr3('Строки','Rows','Տողեր')}</span><b id="tblBadgeRows"></b></button>
+   <button type="button" class="tbl-tab" data-tab="cols" role="tab">${iconCols}<span>${tr3('Столбцы','Columns','Սյունակներ')}</span><b id="tblBadgeCols"></b></button>
+  </div>
+  <p class="tbl-hint" id="tblHint"></p>
+  <div class="tbl-stepper"><button type="button" id="tblMinus" aria-label="−">−</button><output id="tblValue"></output><button type="button" id="tblPlus" aria-label="+">+</button></div>
+  <input type="range" class="tbl-range" id="tblRange" aria-label="${tr3('Количество','Count','Քանակ')}">
+  <div class="tbl-stage" id="tblStage"></div>
+  <button type="button" class="btn tbl-insert" id="tblInsert"></button>
+ </div>`);
+ const $m=id=>document.getElementById(id);
+ function paint(){
+  const t=st.tab,[mn,mx]=lim[t];
+  document.querySelectorAll('.tbl-tab').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('active',on);b.setAttribute('aria-selected',on);});
+  $m('tblBadgeRows').textContent=st.rows;$m('tblBadgeCols').textContent=st.cols;
+  $m('tblHint').textContent=t==='rows'?tr3('Строки идут сверху вниз','Rows run top to bottom','Տողերը գնում են վերևից ներքև'):tr3('Столбцы идут слева направо','Columns run left to right','Սյունակները գնում են ձախից աջ');
+  $m('tblValue').textContent=st[t];
+  $m('tblMinus').disabled=st[t]<=mn;$m('tblPlus').disabled=st[t]>=mx;
+  const r=$m('tblRange');r.min=mn;r.max=mx;r.value=st[t];
+  const cw=Math.max(14,Math.min(46,Math.floor(230/st.cols))),ch=Math.max(9,Math.min(26,Math.floor(118/st.rows)));
+  let cells='';
+  for(let y=0;y<st.rows;y++)for(let x=0;x<st.cols;x++){const alt=t==='rows'?y%2:x%2;cells+=`<i class="${alt?'alt':''}"></i>`;}
+  const grid=`<div class="tbl-grid" style="grid-template-columns:repeat(${st.cols},${cw}px);grid-auto-rows:${ch}px">${cells}</div>`;
+  const label=t==='rows'?tr3('сверху вниз','top to bottom','վերևից ներքև'):tr3('слева направо','left to right','ձախից աջ');
+  const axis=`<div class="tbl-axis"><span class="tbl-line"></span><span>${label}</span></div>`;
+  const stage=$m('tblStage');stage.className='tbl-stage '+t;stage.innerHTML=axis+grid;
+  $m('tblInsert').textContent=tr3('Вставить таблицу','Insert table','Տեղադրել աղյուսակ')+' '+st.rows+' × '+st.cols;
+ }
+ const set=v=>{const t=st.tab,[mn,mx]=lim[t];st[t]=Math.max(mn,Math.min(mx,Number(v)||mn));paint();};
+ $('modalBody').onclick=e=>{
+  const tab=e.target.closest('.tbl-tab');if(tab){st.tab=tab.dataset.tab;paint();return;}
+  if(e.target.closest('#tblMinus')){set(st[st.tab]-1);return;}
+  if(e.target.closest('#tblPlus')){set(st[st.tab]+1);return;}
+  if(e.target.closest('#tblInsert')){
+   let html='<table><tbody>';
+   for(let r=0;r<st.rows;r++){html+='<tr>';for(let c=0;c<st.cols;c++)html+='<td><br></td>';html+='</tr>';}
+   html+='</tbody></table><p><br></p>';
+   closeModal();
+   editorFormat(()=>{
+    if(savedRange){const s2=window.getSelection();s2.removeAllRanges();s2.addRange(savedRange);}
+    document.execCommand('insertHTML',false,html);
+   });
+  }
+ };
+ $m('tblRange').oninput=e=>set(e.target.value);
+ paint();
+}
+$('editorTable').addEventListener('click',tableDialog);
+$('editorImage').addEventListener('click',()=>$('editorImageInput').click());
+$('editorImageInput').addEventListener('change',e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ if(!file.type.startsWith('image/')){toast('Выберите файл изображения');return;}
+ const reader=new FileReader();reader.onload=()=>editorFormat(()=>document.execCommand('insertHTML',false,`<p><img src="${reader.result}" alt="${escapeHTML(file.name)}"></p>`));reader.readAsDataURL(file);e.target.value='';
+});
+$('editorPageBreak').addEventListener('click',()=>editorFormat(()=>document.execCommand('insertHTML',false,'<div class="page-break"></div><p><br></p>')));
+$('editorSave').addEventListener('click',saveEditorDocument);$('editorDownload').addEventListener('click',downloadEditor);$('editorPrint').addEventListener('click',()=>window.print());
+$('editorClear').addEventListener('click',()=>{if(confirm(activeLanguage==='en'?'Clear the document content?':'Очистить содержимое документа?')){$('editorContent').innerHTML='<p><br></p>';updateEditorCount();}});
+
+document.addEventListener('click',async e=>{
+ const nav=e.target.closest('[data-page]');if(nav)navigate(nav.dataset.page);
+ const go=e.target.closest('[data-goto]');if(go)navigate(go.dataset.goto);
+ if(e.target.closest('#enableNotifications')){
+   const help=$('notificationHelp');
+   if(window.AndroidDocturn){AndroidDocturn.requestNotificationPermission();if(help)help.textContent='Запрошено системное разрешение Android. Напоминания будут приходить даже при закрытом приложении.';toast('Проверьте системный запрос разрешения');}
+    else if(!('Notification' in window)){if(help)help.textContent='В этом браузере уведомления не поддерживаются. Откройте приложение Docturn или используйте браузер с поддержкой уведомлений.';toast('Уведомления недоступны в этом режиме');}
+   else {try{const result=await Notification.requestPermission();if(result==='granted'){if(help)help.textContent='Уведомления разрешены. Docturn проверяет сроки при открытии приложения.';toast('Уведомления разрешены');await notifyUpcomingReminders();}else{if(help)help.textContent='Разрешение не выдано. Проверьте настройки уведомлений Docturn в Android.';toast('Разрешение на уведомления не получено');}}catch(err){if(help)help.textContent='Не удалось запросить разрешение. Если приложение открыто в Android WebView, настройку нужно добавить в Android Studio.';}}
+ }
+ if(e.target.closest('#uploadTop,#uploadHome,#uploadDocs,#emptyUpload'))uploadDialog();
+ if(e.target.closest('#modalClose'))closeModal();
+ const folder=e.target.closest('[data-folder]');if(folder){currentFilter=folder.dataset.folder;navigate('documents',true);$('categoryFilter').value=currentFilter;}
+ const folderDelete=e.target.closest('[data-delete-folder]');
+ if(folderDelete){
+   const name=folderDelete.dataset.deleteFolder;
+   const count=docs.filter(d=>d.category===name).length;
+   const message=count
+     ? tr3(`Удалить категорию «${name}»? Документы (${count}) останутся в хранилище без категории. Сами файлы не удалятся.`,`Delete the category “${name}”? The documents (${count}) will stay in storage without a category. The files themselves will not be deleted.`,`Ջնջե՞լ «${name}» կատեգորիան։ Փաստաթղթերը (${count}) կմնան պահոցում առանց կատեգորիայի։ Ֆայլերն իրենք չեն ջնջվի։`)
+     : tr3(`Удалить пустую категорию «${name}»?`,`Delete the empty category “${name}”?`,`Ջնջե՞լ «${name}» դատարկ կատեգորիան։`);
+   const accepted=await confirmDialog('Удаление категории',message,'Удалить категорию');
+   if(accepted){
+     folders=folders.filter(f=>f!==name);
+     for(const d of docs){if(d.category===name){d.category='';await saveDoc(d);}}
+     if(currentFilter===name)currentFilter='all';
+     localStorage.setItem('docturnFolders',JSON.stringify(folders));
+     docs=await getDocs();renderAll();toast('Категория удалена');
+   }
+ }
+
+ const del=e.target.closest('[data-delete]');if(del){const accepted=await confirmDialog('Удаление документа','Удалить этот документ?','Удалить документ');if(accepted){await deleteDoc(del.dataset.delete);docs=await getDocs();renderAll();toast('Документ удалён');}}
+ const editDoc=e.target.closest('[data-edit-doc]');if(editDoc){await openSavedEditor(editDoc.dataset.editDoc);}
+ const metaD=e.target.closest('[data-edit-meta]');if(metaD){editDocMeta(metaD.dataset.editMeta);}
+ const openD=e.target.closest('[data-open-doc]');if(openD){await openStoredDoc(openD.dataset.openDoc);}
+ const down=e.target.closest('[data-download]');if(down){const d=docs.find(x=>x.id===down.dataset.download);if(d)await saveBlobToDevice(d.blob,d.name,d.type);}
+ const rd=e.target.closest('[data-reminder-delete]');if(rd){if(window.AndroidDocturn){try{AndroidDocturn.cancelReminder(rd.dataset.reminderDelete);}catch(err){console.warn(err);}}reminders=reminders.filter(r=>r.id!==rd.dataset.reminderDelete);localStorage.setItem('docturnReminders',JSON.stringify(reminders));renderReminders();renderHome();}
+ if(e.target.closest('#newFolder')){openModal('Новая папка',`<form id="folderForm" class="form-grid"><div class="field"><label>Название папки</label><input id="folderName" required maxlength="35" placeholder="Например, Образование"></div><button class="btn">Создать папку</button></form>`);$('folderForm').onsubmit=e=>{e.preventDefault();const n=$('folderName').value.trim();if(n&&!folders.includes(n)){folders.push(n);localStorage.setItem('docturnFolders',JSON.stringify(folders));closeModal();renderAll();renderDocs();toast('Папка создана');}};}
+ if(e.target.closest('#newReminder'))reminderDialog();
+ if(e.target.closest('#exportData')){const data=docs.map(({name,category,size,added,description})=>({name,category,size,added:fmtDate(added),description}));const b=new Blob(['\ufeff',JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});saveBlobToDevice(b,'docturn-document-list.json','application/json');}
+});
+document.querySelector('.user-mini').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();navigate('settings');}});
+$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal();});
+
+$('checkAppUpdate').addEventListener('click', async () => {
+  const status = $('appUpdateStatus');
+  const button = $('checkAppUpdate');
+  button.disabled = true;
+  button.textContent = 'Проверяем…';
+  status.textContent = 'Проверяем наличие новой версии…';
+  try {
+    if (!('serviceWorker' in navigator) || location.protocol === 'file:') {
+      status.textContent = 'Автообновление недоступно в этой сборке. Если HTML встроен в APK, для обновления нужно собрать и установить новый APK.';
+      return;
+    }
+    const registration = await navigator.serviceWorker.getRegistration();
+    if (!registration) {
+      status.textContent = 'Механизм автообновления не найден. Проверьте, что приложение открыто с сайта, где настроен Service Worker.';
+      return;
+    }
+    await registration.update();
+    if (registration.waiting && navigator.serviceWorker.controller) {
+      status.textContent = 'Найдена новая версия. Нажмите «Обновить» в уведомлении приложения, чтобы применить её.';
+    } else if (registration.installing) {
+      status.textContent = 'Новая версия загружается. Подождите немного и проверьте снова.';
+    } else {
+      status.textContent = 'Проверка завершена: доступных обновлений пока нет.';
+    }
+  } catch (error) {
+    console.warn('Docturn update check failed:', error);
+    status.textContent = 'Не удалось проверить обновления. Проверьте подключение к интернету.';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Проверить обновления';
+  }
+});
+$('restartApp').addEventListener('click', () => {
+  window.location.reload();
+});
+
+$('categoryFilter').addEventListener('change',e=>{currentFilter=e.target.value;renderDocs();});
+$('searchForm').addEventListener('submit',e=>{e.preventDefault();runSearch();});$('globalSearch').addEventListener('input',runSearch);
+$('profileForm').onsubmit=e=>{e.preventDefault();const n=$('profileName').value.trim();localStorage.setItem('docturnName',n);localStorage.setItem('docturnEmail',$('profileEmail').value.trim());$('sideName').textContent=n||'Мой профиль';paintAvatar();$('sideName').textContent=n||'Мой профиль';renderHome();toast('Профиль сохранён');};
+
+const uiTranslations = {
+  ru: {},
+  en: {
+    "РАБОЧЕЕ ПРОСТРАНСТВО":"WORKSPACE","Главная":"Home","Документы":"Documents","Напоминания":"Reminders","Шаблоны":"Templates","Мой профиль":"My profile",
+    "Личное пространство":"Personal space","Поиск документов...":"Search documents...","Найти":"Search",
+    "Ваше пространство":"Your space","Добро пожаловать":"Welcome","Все важные документы и сроки - в одном месте.":"All your important documents and deadlines in one place.",
+    "＋ Загрузить документ":"＋ Upload document","Всего документов":"Total documents","В вашем хранилище":"In your storage","Папки":"Folders",
+    "Для организации файлов":"To organize your files","Ближайшие напоминания":"Upcoming reminders","Не пропустите важные даты":"Never miss important dates",
+    "Быстрый доступ":"Quick access","Все документы →":"All documents →","Недавно добавленные":"Recently added",
+    "Хранилище":"Storage","Мои документы":"My documents","Загружайте, сортируйте и находите нужные файлы.":"Upload, organize, and find your files.",
+    "＋ Добавить документ":"＋ Add document","Категории":"Categories","＋ Новая папка":"＋ New folder","Все файлы":"All files","Все категории":"All categories",
+    "Контроль сроков":"Deadline tracking","Включить уведомления":"Enable notifications","＋ Создать напоминание":"＋ Create reminder",
+    "Предстоящие события":"Upcoming events","Как это работает":"How it works","Экономьте время":"Save time","Заготовки для часто используемых документов.":"Templates for documents you use often.",
+    "Заявление":"Application","Договор":"Contract","Деловое письмо":"Business letter","Своя заготовка":"Custom template",
+    "Создать файл":"Create file","Добавить свой":"Add custom","Ваши данные и настройки хранения в Docturn.":"Your details and Docturn storage settings.",
+    "Личные данные":"Personal details","Изменения сохраняются на этом устройстве":"Changes are saved on this device",
+    "Аватар профиля":"Profile picture","Удалить фото":"Remove photo","Язык приложения":"App language",
+    "Ваше имя":"Your name","Email":"Email","Сохранить профиль":"Save profile","Хранение данных":"Data storage",
+    "Экспорт списка документов":"Export document list","Обновление приложения":"App update","Проверить обновления":"Check for updates","Перезапустить":"Restart",
+    "Профиль сохранён":"Profile saved","Пока нет документов":"No documents yet","Загрузите первый файл, чтобы начать работу.":"Upload your first file to get started.",
+    "Загрузить документ":"Upload document","Документы не найдены":"No documents found","Отмена":"Cancel","Удалить":"Delete"
+  },
+  hy: {
+    "РАБОЧЕЕ ПРОСТРАНСТВО":"ԱՇԽԱՏԱՆՔԱՅԻՆ ՏԱՐԱԾՔ","Главная":"Գլխավոր","Документы":"Փաստաթղթեր","Напоминания":"Հիշեցումներ","Шаблоны":"Կաղապարներ","Мой профиль":"Իմ պրոֆիլը",
+    "Личное пространство":"Անձնական տարածք","Поиск документов...":"Փաստաթղթերի որոնում...","Найти":"Որոնել",
+    "Ваше пространство":"Ձեր տարածքը","Добро пожаловать":"Բարի գալուստ","Все важные документы и сроки - в одном месте.":"Բոլոր կարևոր փաստաթղթերն ու ժամկետները՝ մեկ վայրում։",
+    "＋ Загрузить документ":"＋ Վերբեռնել փաստաթուղթ","Всего документов":"Փաստաթղթերի քանակը","В вашем хранилище":"Ձեր պահոցում","Папки":"Թղթապանակներ",
+    "Для организации файлов":"Ֆայլերի կազմակերպման համար","Ближайшие напоминания":"Մոտակա հիշեցումներ","Не пропустите важные даты":"Բաց մի թողեք կարևոր ամսաթվերը",
+    "Быстрый доступ":"Արագ հասանելիություն","Все документы →":"Բոլոր փաստաթղթերը →","Недавно добавленные":"Վերջերս ավելացված",
+    "Хранилище":"Պահոց","Мои документы":"Իմ փաստաթղթերը","Загружайте, сортируйте и находите нужные файлы.":"Վերբեռնեք, դասավորեք և գտեք անհրաժեշտ ֆայլերը։",
+    "＋ Добавить документ":"＋ Ավելացնել փաստաթուղթ","Категории":"Կատեգորիաներ","＋ Новая папка":"＋ Նոր թղթապանակ","Все файлы":"Բոլոր ֆայլերը","Все категории":"Բոլոր կատեգորիաները",
+    "Контроль сроков":"Ժամկետների վերահսկում","Включить уведомления":"Միացնել ծանուցումները","＋ Создать напоминание":"＋ Ստեղծել հիշեցում",
+    "Предстоящие события":"Առաջիկա իրադարձություններ","Как это работает":"Ինչպես է աշխատում","Экономьте время":"Խնայեք ժամանակը","Заготовки для часто используемых документов.":"Հաճախ օգտագործվող փաստաթղթերի ձևանմուշներ։",
+    "Заявление":"Դիմում","Договор":"Պայմանագիր","Деловое письмо":"Գործնական նամակ","Своя заготовка":"Իմ ձևանմուշը",
+    "Создать файл":"Ստեղծել ֆայլ","Добавить свой":"Ավելացնել սեփականը","Ваши данные и настройки хранения в Docturn.":"Ձեր տվյալներն ու Docturn-ի պահոցի կարգավորումները։",
+    "Личные данные":"Անձնական տվյալներ","Изменения сохраняются на этом устройстве":"Փոփոխությունները պահպանվում են այս սարքում",
+    "Аватар профиля":"Պրոֆիլի լուսանկար","Удалить фото":"Հեռացնել լուսանկարը","Язык приложения":"Հավելվածի լեզուն",
+    "Ваше имя":"Ձեր անունը","Email":"Էլ. փոստ","Сохранить профиль":"Պահպանել պրոֆիլը","Хранение данных":"Տվյալների պահպանում",
+    "Экспорт списка документов":"Արտահանել փաստաթղթերի ցանկը","Обновление приложения":"Հավելվածի թարմացում","Проверить обновления":"Ստուգել թարմացումները","Перезапустить":"Վերագործարկել",
+    "Профиль сохранён":"Պրոֆիլը պահպանված է","Пока нет документов":"Դեռ փաստաթղթեր չկան","Загрузите первый файл, чтобы начать работу.":"Վերբեռնեք առաջին ֆայլը՝ աշխատանքը սկսելու համար։",
+    "Загрузить документ":"Վերբեռնել փաստաթուղթ","Документы не найдены":"Փաստաթղթեր չեն գտնվել","Отмена":"Չեղարկել","Удалить":"Ջնջել"
+  }
+};
+Object.assign(uiTranslations.en, {"Без категории": "Uncategorized", "Файл не выбран": "No file selected", "Нажмите, чтобы выбрать": "Tap to choose a file", "Файл выбран": "File selected", "Выбрать фото аватара": "Choose avatar photo", "Выберите файл изображения": "Please choose an image file", "Размер изображения должен быть не более 3 МБ": "Image size must not exceed 3 MB", "Аватар обновлён": "Avatar updated", "Фото удалено": "Photo removed", "Все важные документы и сроки - в одном месте.": "All your important documents and deadlines in one place.", "Следите за важными датами и сроками действия документов.": "Keep track of important dates and document expiration dates.", "Добавьте название события и дату. Docturn покажет ближайшие сроки в вашем рабочем пространстве.": "Add an event name and date. Docturn will show upcoming deadlines in your workspace.", "Файлы этой демонстрационной версии сохраняются локально в браузере на текущем устройстве.": "Files in this demo version are stored locally in the browser on this device.", "Не загружайте сюда настоящие паспорта, банковские документы или другие конфиденциальные файлы. Для публичного запуска сначала необходимо подключить сервер, авторизацию, шифрование и резервное копирование.": "Do not upload real passports, bank documents, or other confidential files here. Before public launch, a server, authentication, encryption, and backups must be added.", "Проверьте, доступна ли новая версия Docturn, или перезапустите приложение.": "Check whether a new version of Docturn is available, or restart the app.", "Версия интерфейса проверяется при запросе.": "The interface version is checked on request.", "Например, Нарек": "e.g. Alex", "name@example.com": "name@example.com", "Открыть мой профиль": "Open my profile", "Открыть все документы": "Open all documents", "Открыть папки": "Open folders", "Открыть напоминания": "Open reminders", "Добавить документ": "Add document", "Файл документа": "Document file", "Категория (необязательно)": "Category (optional)", "Описание (необязательно)": "Description (optional)", "Краткое описание документа": "Brief document description", "Файл останется в локальном хранилище этого браузера.": "The file will remain in this browser's local storage.", "Сохранить документ": "Save document", "Документ добавлен": "Document added", "Новая папка": "New folder", "Название папки": "Folder name", "Например, Образование": "e.g. Education", "Создать папку": "Create folder", "Папка создана": "Folder created", "Создать напоминание": "Create reminder", "Название события": "Event name", "Например, окончание договора": "e.g. Contract expiration", "Дата": "Date", "Комментарий": "Note", "Необязательно": "Optional", "Можно включить уведомления за 3 дня и за 1 день. Разрешение Android будет запрошено при сохранении.": "You can enable notifications 3 days and 1 day in advance. Android permission will be requested when saving.", "Сохранить напоминание": "Save reminder", "Напоминание создано · уведомления включены": "Reminder created · notifications enabled", "Напоминание создано · разрешите уведомления в настройках Android": "Reminder created · allow notifications in Android settings", "Проверьте системный запрос разрешения": "Check the system permission prompt", "Запрошено системное разрешение Android. Напоминания будут приходить даже при закрытом приложении.": "Android system permission requested. Reminders can arrive even when the app is closed.", "Уведомления недоступны в этом режиме": "Notifications are unavailable in this mode", "В этом браузере уведомления не поддерживаются. Откройте приложение Docturn или используйте браузер с поддержкой уведомлений.": "This browser does not support notifications. Open the Docturn app or use a browser that supports notifications.", "Уведомления разрешены. Docturn проверяет сроки при открытии приложения.": "Notifications are allowed. Docturn checks deadlines when the app opens.", "Уведомления разрешены": "Notifications allowed", "Разрешение не выдано. Проверьте настройки уведомлений Docturn в Android.": "Permission was not granted. Check Docturn notification settings in Android.", "Разрешение на уведомления не получено": "Notification permission was not granted", "Не удалось запросить разрешение. Если приложение открыто в Android WebView, настройку нужно добавить в Android Studio.": "Could not request permission. If the app is open in Android WebView, this setting must be added in Android Studio.", "Удаление категории": "Delete category", "Удалить категорию": "Delete category", "Удалить категорию «": "Delete category “", "? Документы (": "? Documents (", ") останутся в хранилище без категории. Сами файлы не удалятся.": " ) will remain in storage without a category. The files themselves will not be deleted.", "Удалить пустую категорию «": "Delete empty category “", "?": "?", "Категория удалена": "Category deleted", "Удаление документа": "Delete document", "Удалить этот документ?": "Delete this document?", "Удалить документ": "Delete document", "Документ удалён": "Document deleted", "Шаблон подготовлен": "Template prepared", "Добавить шаблон": "Add template", "Название": "Name", "Текст шаблона": "Template text", "Скачать шаблон": "Download template", "Проверяем…": "Checking…", "Проверяем наличие новой версии…": "Checking for a new version…", "Автообновление недоступно в этой сборке. Если HTML встроен в APK, для обновления нужно собрать и установить новый APK.": "Auto-update is unavailable in this build. If the HTML is bundled in the APK, build and install a new APK to update.", "Механизм автообновления не найден. Проверьте, что приложение открыто с сайта, где настроен Service Worker.": "Auto-update mechanism not found. Make sure the app is opened from a website configured with a Service Worker.", "Найдена новая версия. Нажмите «Обновить» в уведомлении приложения, чтобы применить её.": "A new version was found. Tap “Update” in the app notification to apply it.", "Новая версия загружается. Подождите немного и проверьте снова.": "A new version is downloading. Wait a moment and check again.", "Проверка завершена: доступных обновлений пока нет.": "Check complete: no updates are currently available.", "Не удалось проверить обновления. Проверьте подключение к интернету.": "Could not check for updates. Check your internet connection.", "Доступна новая версия Docturn.": "A new version of Docturn is available.", "Обновить": "Update", "Мой профиль": "My profile", "Личное пространство": "Personal space", "Личные документы": "Personal documents", "Договоры": "Contracts", "Финансы": "Finance", "Работа": "Work", "Заявление": "Application", "Договор": "Contract", "Деловое письмо": "Business letter", "Своя заготовка": "Custom template", "Базовая заготовка заявления с полями для заполнения.": "A basic application template with fields to fill in.", "Черновик структуры договора для дальнейшего редактирования.": "A draft contract structure for further editing.", "Простая структура официального письма.": "A simple structure for a formal letter.", "Добавьте собственный шаблон в хранилище.": "Add your own template to the storage.", "Документы не найдены": "No documents found", "Добавьте файл или измените параметры поиска.": "Add a file or change your search criteria.", "Скачать": "Download", "Выберите файл": "Choose a file", "Профиль сохранён": "Profile saved", "Не удалось открыть локальное хранилище": "Could not open local storage"});
+Object.assign(uiTranslations.hy, {"Без категории": "Առանց կատեգորիայի", "Файл не выбран": "Ֆայլը ընտրված չէ", "Нажмите, чтобы выбрать": "Սեղմեք՝ ընտրելու համար", "Файл выбран": "Ֆայլն ընտրված է", "Выбрать фото аватара": "Ընտրել ավատարի լուսանկարը", "Выберите файл изображения": "Ընտրեք պատկերային ֆայլ", "Размер изображения должен быть не более 3 МБ": "Պատկերի չափը չպետք է գերազանցի 3 ՄԲ-ը", "Аватар обновлён": "Ավատարը թարմացվել է", "Фото удалено": "Լուսանկարը հեռացվել է", "Следите за важными датами и сроками действия документов.": "Հետևեք կարևոր ամսաթվերին և փաստաթղթերի վավերականության ժամկետներին։", "Добавьте название события и дату. Docturn покажет ближайшие сроки в вашем рабочем пространстве.": "Ավելացրեք իրադարձության անվանումն ու ամսաթիվը։ Docturn-ը ցույց կտա մոտակա ժամկետները ձեր աշխատանքային տարածքում։", "Файлы этой демонстрационной версии сохраняются локально в браузере на текущем устройстве.": "Այս ցուցադրական տարբերակի ֆայլերը պահվում են տեղային՝ այս սարքի դիտարկչում։", "Не загружайте сюда настоящие паспорта, банковские документы или другие конфиденциальные файлы. Для публичного запуска сначала необходимо подключить сервер, авторизацию, шифрование и резервное копирование.": "Մի վերբեռնեք իրական անձնագրեր, բանկային կամ այլ գաղտնի փաստաթղթեր։ Հանրային գործարկումից առաջ անհրաժեշտ է միացնել սերվեր, նույնականացում, գաղտնագրում և պահուստավորում։", "Проверьте, доступна ли новая версия Docturn, или перезапустите приложение.": "Ստուգեք՝ հասանելի՞ է Docturn-ի նոր տարբերակը, կամ վերագործարկեք հավելվածը։", "Версия интерфейса проверяется при запросе.": "Ինտերֆեյսի տարբերակը ստուգվում է հարցման ժամանակ։", "Например, Нарек": "օրինակ՝ Նարեկ", "Открыть мой профиль": "Բացել իմ պրոֆիլը", "Открыть все документы": "Բացել բոլոր փաստաթղթերը", "Открыть папки": "Բացել թղթապանակները", "Открыть напоминания": "Բացել հիշեցումները", "Добавить документ": "Ավելացնել փաստաթուղթ", "Файл документа": "Փաստաթղթի ֆայլը", "Категория (необязательно)": "Կատեգորիա (պարտադիր չէ)", "Описание (необязательно)": "Նկարագրություն (պարտադիր չէ)", "Краткое описание документа": "Փաստաթղթի համառոտ նկարագրություն", "Файл останется в локальном хранилище этого браузера.": "Ֆայլը կմնա այս դիտարկչի տեղային պահոցում։", "Сохранить документ": "Պահպանել փաստաթուղթը", "Документ добавлен": "Փաստաթուղթն ավելացվել է", "Новая папка": "Նոր թղթապանակ", "Название папки": "Թղթապանակի անվանումը", "Например, Образование": "օրինակ՝ Կրթություն", "Создать папку": "Ստեղծել թղթապանակ", "Папка создана": "Թղթապանակը ստեղծվել է", "Создать напоминание": "Ստեղծել հիշեցում", "Название события": "Իրադարձության անվանումը", "Например, окончание договора": "օրինակ՝ պայմանագրի ավարտը", "Дата": "Ամսաթիվ", "Комментарий": "Մեկնաբանություն", "Необязательно": "Պարտադիր չէ", "Можно включить уведомления за 3 дня и за 1 день. Разрешение Android будет запрошено при сохранении.": "Կարող եք միացնել ծանուցումները 3 օր և 1 օր առաջ։ Android-ի թույլտվությունը կպահանջվի պահպանելիս։", "Сохранить напоминание": "Պահպանել հիշեցումը", "Напоминание создано · уведомления включены": "Հիշեցումը ստեղծվել է · ծանուցումները միացված են", "Напоминание создано · разрешите уведомления в настройках Android": "Հիշեցումը ստեղծվել է · թույլատրեք ծանուցումները Android-ի կարգավորումներում", "Проверьте системный запрос разрешения": "Ստուգեք համակարգային թույլտվության հարցումը", "Запрошено системное разрешение Android. Напоминания будут приходить даже при закрытом приложении.": "Android-ի համակարգային թույլտվությունը հարցվել է։ Հիշեցումները կարող են ստացվել նույնիսկ հավելվածը փակ լինելու դեպքում։", "Уведомления недоступны в этом режиме": "Այս ռեժիմում ծանուցումները հասանելի չեն", "В этом браузере уведомления не поддерживаются. Откройте приложение Docturn или используйте браузер с поддержкой уведомлений.": "Այս դիտարկիչը չի աջակցում ծանուցումներին։ Բացեք Docturn հավելվածը կամ օգտագործեք ծանուցումներն աջակցող դիտարկիչ։", "Уведомления разрешены. Docturn проверяет сроки при открытии приложения.": "Ծանուցումները թույլատրված են։ Docturn-ը ստուգում է ժամկետները հավելվածը բացելիս։", "Уведомления разрешены": "Ծանուցումները թույլատրված են", "Разрешение не выдано. Проверьте настройки уведомлений Docturn в Android.": "Թույլտվությունը չի տրվել։ Ստուգեք Docturn-ի ծանուցումների կարգավորումները Android-ում։", "Разрешение на уведомления не получено": "Ծանուցումների թույլտվությունը չի ստացվել", "Не удалось запросить разрешение. Если приложение открыто в Android WebView, настройку нужно добавить в Android Studio.": "Չհաջողվեց հարցնել թույլտվությունը։ Եթե հավելվածը բացված է Android WebView-ում, կարգավորումը պետք է ավելացնել Android Studio-ում։", "Удаление категории": "Կատեգորիայի ջնջում", "Удалить категорию": "Ջնջել կատեգորիան", "Категория удалена": "Կատեգորիան ջնջվել է", "Удаление документа": "Փաստաթղթի ջնջում", "Удалить этот документ?": "Ջնջե՞լ այս փաստաթուղթը։", "Удалить документ": "Ջնջել փաստաթուղթը", "Документ удалён": "Փաստաթուղթը ջնջվել է", "Шаблон подготовлен": "Կաղապարը պատրաստ է", "Добавить шаблон": "Ավելացնել կաղապար", "Название": "Անվանում", "Текст шаблона": "Կաղապարի տեքստը", "Скачать шаблон": "Ներբեռնել կաղապարը", "Проверяем…": "Ստուգվում է…", "Проверяем наличие новой версии…": "Ստուգվում է նոր տարբերակի առկայությունը…", "Автообновление недоступно в этой сборке. Если HTML встроен в APK, для обновления нужно собрать и установить новый APK.": "Այս տարբերակում ավտոմատ թարմացումը հասանելի չէ։ Եթե HTML-ը ներառված է APK-ում, թարմացնելու համար պետք է ստեղծել և տեղադրել նոր APK։", "Механизм автообновления не найден. Проверьте, что приложение открыто с сайта, где настроен Service Worker.": "Ավտոմատ թարմացման մեխանիզմը չի գտնվել։ Համոզվեք, որ հավելվածը բացված է Service Worker կարգավորված կայքից։", "Найдена новая версия. Нажмите «Обновить» в уведомлении приложения, чтобы применить её.": "Գտնվել է նոր տարբերակ։ Կիրառելու համար սեղմեք հավելվածի ծանուցման «Թարմացնել» կոճակը։", "Новая версия загружается. Подождите немного и проверьте снова.": "Նոր տարբերակը ներբեռնվում է։ Սպասեք մի փոքր և կրկին ստուգեք։", "Проверка завершена: доступных обновлений пока нет.": "Ստուգումն ավարտված է․ այս պահին թարմացումներ չկան։", "Не удалось проверить обновления. Проверьте подключение к интернету.": "Չհաջողվեց ստուգել թարմացումները։ Ստուգեք ինտերնետ կապը։", "Доступна новая версия Docturn.": "Docturn-ի նոր տարբերակը հասանելի է։", "Обновить": "Թարմացնել", "Личные документы": "Անձնական փաստաթղթեր", "Договоры": "Պայմանագրեր", "Финансы": "Ֆինանսներ", "Работа": "Աշխատանք", "Базовая заготовка заявления с полями для заполнения.": "Դիմումի հիմնական ձևանմուշ՝ լրացման դաշտերով։", "Черновик структуры договора для дальнейшего редактирования.": "Պայմանագրի կառուցվածքի սևագիր՝ հետագա խմբագրման համար։", "Простая структура официального письма.": "Պաշտոնական նամակի պարզ կառուցվածք։", "Добавьте собственный шаблон в хранилище.": "Ավելացրեք ձեր սեփական կաղապարը պահոցում։", "Документы не найдены": "Փաստաթղթեր չեն գտնվել", "Добавьте файл или измените параметры поиска.": "Ավելացրեք ֆայլ կամ փոխեք որոնման պայմանները։", "Скачать": "Ներբեռնել", "Профиль сохранён": "Պրոֆիլը պահպանվել է", "Не удалось открыть локальное хранилище": "Չհաջողվեց բացել տեղային պահոցը"});
+
+Object.assign(uiTranslations.en, {
+  "файлов":"files", "Просрочено":"Overdue", "Скоро":"Soon", "Нет ближайших напоминаний. Добавьте важную дату, чтобы ничего не пропустить.":"No upcoming reminders. Add an important date so you don't miss it.",
+  "Напоминаний пока нет":"No reminders yet", "Добавьте важную дату, чтобы не забыть о ней.":"Add an important date so you don't forget it.", "Напоминание через 3 дня":"Reminder in 3 days", "Напоминание завтра":"Reminder tomorrow",
+  "Новое напоминание":"New reminder", "Добавить документ":"Add document", "Удалить напоминание":"Delete reminder", "Удалить категорию":"Delete category", "Все категории":"All categories",
+  "Документы не найдены":"No documents found", "Добавьте файл или измените параметры поиска.":"Add a file or change your search criteria.", "count":"count"
+});
+Object.assign(uiTranslations.hy, {
+  "файлов":"ֆայլ", "Просрочено":"Ժամկետանց", "Скоро":"Շուտով", "Нет ближайших напоминаний. Добавьте важную дату, чтобы ничего не пропустить.":"Մոտակա հիշեցումներ չկան։ Ավելացրեք կարևոր ամսաթիվ, որպեսզի ոչինչ բաց չթողնեք։",
+  "Напоминаний пока нет":"Դեռ հիշեցումներ չկան", "Добавьте важную дату, чтобы не забыть о ней.":"Ավելացրեք կարևոր ամսաթիվ, որպեսզի չմոռանաք այն։", "Напоминание через 3 дня":"Հիշեցում՝ 3 օրից", "Напоминание завтра":"Հիշեցում՝ վաղը",
+  "Новое напоминание":"Նոր հիշեցում", "Добавить документ":"Ավելացնել փաստաթուղթ", "Удалить напоминание":"Ջնջել հիշեցումը", "Удалить категорию":"Ջնջել կատեգորիան", "Все категории":"Բոլոր կատեգորիաները",
+  "Документы не найдены":"Փաստաթղթեր չեն գտնվել", "Добавьте файл или измените параметры поиска.":"Ավելացրեք ֆայլ կամ փոխեք որոնման պայմանները։"
+});
+Object.assign(uiTranslations.hy, {
+"РАБОЧЕЕ ПРОСТРАНСТВО":"ԱՇԽԱՏԱՆՔԱՅԻՆ ՏԱՐԱԾՔ","Шаблоны":"Ձևանմուշներ","Документы":"Փաստաթղթեր","Главная":"Գլխավոր","Напоминания":"Հիշեցումներ","Мой профиль":"Իմ պրոֆիլը",
+"Ваше пространство":"Ձեր տարածքը","Добро пожаловать":"Բարի գալուստ","Все важные документы и сроки - в одном месте.":"Բոլոր կարևոր փաստաթղթերն ու ժամկետները՝ մեկ վայրում։","Загрузить документ":"Վերբեռնել փաստաթուղթ","Мои документы":"Իմ փաստաթղթերը","Добавить документ":"Ավելացնել փաստաթուղթ","Категории":"Կատեգորիաներ","Новая папка":"Նոր թղթապանակ","Все файлы":"Բոլոր ֆայլերը","Контроль сроков":"Ժամկետների վերահսկում","Включить уведомления":"Միացնել ծանուցումները","Создать напоминание":"Ստեղծել հիշեցում","Мой профиль":"Իմ պրոֆիլը","Язык приложения":"Հավելվածի լեզուն","Сохранить профиль":"Պահպանել պրոֆիլը",
+"Экономьте время":"Խնայեք ժամանակը","Заготовки для часто используемых документов.":"Հաճախ օգտագործվող փաստաթղթերի ձևանմուշներ։","Создать файл":"Ստեղծել ֆայլ","Добавить свой":"Ավելացնել սեփականը"
+});
+
+
+Object.assign(uiTranslations.en, {"Центр документов": "Document centre", "Шаблоны документов": "Document templates", "Заготовки документов для использования в Республике Армения.": "Document templates for use in the Republic of Armenia.", "＋ Новый документ": "＋ New document", "Поиск шаблона...": "Search templates...", "Все категории": "All categories", "Заявления": "Applications", "Договоры": "Contracts", "Работа и бизнес": "Work and business", "Официальные обращения": "Official letters", "Редактор документов": "Document editor", "Редактирование документа": "Edit document", "Страница A4, форматирование и подготовка к печати.": "A4 page, formatting and print preparation.", "← К шаблонам": "← Back to templates", "Открыть документ": "Open document", "Сохранить": "Save", "Скачать HTML": "Download HTML", "Печать / PDF": "Print / PDF", "Форматирование": "Formatting", "Стиль абзаца": "Paragraph style", "Обычный текст": "Normal text", "Заголовок 1": "Heading 1", "Заголовок 2": "Heading 2", "Заголовок 3": "Heading 3", "Шрифт": "Font", "Размер шрифта": "Font size", "По левому краю": "Align left", "По центру": "Center", "По правому краю": "Align right", "По ширине": "Justify", "Маркированный список": "Bulleted list", "Нумерованный список": "Numbered list", "• Список": "• List", "1. Список": "1. List", "＋ Таблица": "＋ Table", "＋ Изображение": "＋ Image", "Разрыв страницы": "Page break", "Линия": "Horizontal line", "Очистить формат": "Clear formatting", "Верхний колонтитул": "Header", "Нижний колонтитул": "Footer", "0 слов": "0 words", "A4 · армянский текст · локальное сохранение": "A4 · Armenian text · local storage", "Очистить документ": "Clear document", "Импорт DOCX выполняется прямо в браузере. После редактирования документ можно сохранить в Docturn как HTML или распечатать в PDF. При сложном форматировании исходного DOCX расположение отдельных элементов может измениться; оригинальный файл при этом не перезаписывается.": "DOCX files are imported directly in the browser. After editing, save the document in Docturn as HTML or print it to PDF. Complex DOCX formatting may shift during import; the original file is never overwritten.", "Вставить документ": "Insert document", "Заявление на отпуск": "Leave request", "Заявление об увольнении": "Resignation letter", "Общее заявление": "General application", "Заявление в муниципалитет": "Application to the municipality", "Жалоба / обращение": "Complaint / appeal", "Трудовой договор": "Employment contract", "Договор аренды недвижимости": "Real estate lease agreement", "Договор оказания услуг": "Service agreement", "Акт приёма-передачи": "Handover and acceptance act", "Доверенность": "Power of attorney", "Открыть в редакторе": "Open in editor", "Шаблоны не найдены": "No templates found", "Юридическое примечание: шаблоны являются общими рабочими примерами и сами по себе не гарантируют соответствие законодательству. Перед подписанием или подачей в государственный орган проверьте действующие требования и при необходимости проконсультируйтесь с юристом.": "Legal note: these templates are general working examples and do not by themselves guarantee legal compliance. Before signing or submitting a document to a public authority, check current requirements and consult a lawyer if necessary."});
+Object.assign(uiTranslations.ru, {"Փաստաթղթերի կենտրոն": "Центр документов", "Փաստաթղթերի ձևանմուշներ": "Шаблоны документов", "Պատրաստի ձևանմուշներ՝ Հայաստանի Հանրապետությունում կիրառվող փաստաթղթերի համար։": "Заготовки документов для использования в Республике Армения.", "Նոր փաստաթուղթ": "Новый документ", "Որոնել ձևանմուշ...": "Поиск шаблона...", "Բոլոր կատեգորիաները": "Все категории", "Դիմումներ": "Заявления", "Պայմանագրեր": "Договоры", "Աշխատանք և բիզնես": "Работа и бизнес", "Պաշտոնական գրություններ": "Официальные обращения", "Փաստաթղթի խմբագրիչ": "Редактор документов", "Փաստաթղթի խմբագրում": "Редактирование документа", "A4 էջ, ձևաչափում և տպագրության պատրաստում։": "Страница A4, форматирование и подготовка к печати.", "Վերադառնալ ձևանմուշներին": "К шаблонам", "Պահպանել": "Сохранить", "Ներբեռնել": "Скачать", "Տպել / PDF": "Печать / PDF", "Ձևաչափում": "Форматирование", "Տառատեսակ": "Шрифт", "Տառաչափ": "Размер шрифта", "Ցանկ": "Список", "Աղյուսակ": "Таблица", "Մաքրել ձևաչափը": "Очистить формат", "Մաքրել": "Очистить", "Տեղային պահպանում": "Локальное сохранение", "Հայերեն": "Армянский", "Խմբագրիչում բացել": "Открыть в редакторе", "Ձևանմուշներ չեն գտնվել։": "Шаблоны не найдены."});
+Object.assign(uiTranslations.ru, {
+ "Փաստաթուղթը պահպանվել է":"Документ сохранён",
+ "Փաստաթուղթը բացվել է խմբագրիչում":"Документ открыт в редакторе",
+ "Չհաջողվեց բացել փաստաթուղթը։":"Не удалось открыть документ.",
+ "Չհաջողվեց ներմուծել ֆայլը։ Ստուգեք ձևաչափը կամ ինտերնետ կապը։":"Не удалось импортировать файл. Проверьте формат и подключение к интернету.",
+ "Հին .doc ձևաչափը չի աջակցվում։ Նախ պահպանեք որպես .docx։":"Старый формат .doc не поддерживается. Сначала сохраните файл как .docx.",
+ "Ֆայլը ընտրված չէ":"Файл не выбран",
+ "Խմբագրել":"Редактировать","Ջնջել":"Удалить","Ներբեռնել":"Скачать"
+});
+Object.assign(uiTranslations.en, {
+ "Փաստաթուղթը պահպանվել է":"Document saved",
+ "Փաստաթուղթը բացվել է խմբագրիչում":"Document opened in editor",
+ "Չհաջողվեց բացել փաստաթուղթը։":"Could not open document.",
+ "Ֆայլը ընտրված չէ":"No file selected",
+ "Խմբագրել":"Edit","Ջնջել":"Delete","Ներբեռնել":"Download"
+});
+Object.assign(uiTranslations.hy, {
+ "Центр документов":"Փաստաթղթերի կենտրոն","Шаблоны документов":"Փաստաթղթերի ձևանմուշներ","Заготовки документов для использования в Республике Армения.":"Հայաստանի Հանրապետությունում օգտագործվող փաստաթղթերի ձևանմուշներ։",
+ "＋ Новый документ":"＋ Նոր փաստաթուղթ","Поиск шаблона...":"Որոնել ձևանմուշ...","Заявления":"Դիմումներ","Договоры":"Պայմանագրեր","Работа и бизнес":"Աշխատանք և բիզնես","Официальные обращения":"Պաշտոնական դիմումներ",
+ "Редактор документов":"Փաստաթղթերի խմբագրիչ","Редактирование документа":"Փաստաթղթի խմբագրում","Страница A4, форматирование и подготовка к печати.":"A4 էջ, ձևաչափում և տպագրության պատրաստում։","← К шаблонам":"← Դեպի ձևանմուշներ",
+ "Открыть документ":"Բացել փաստաթուղթը","Сохранить":"Պահպանել","Скачать HTML":"Ներբեռնել HTML","Печать / PDF":"Տպել / PDF","Форматирование":"Ձևաչափում","Стиль абзаца":"Պարբերության ոճը","Обычный текст":"Սովորական տեքստ",
+ "Заголовок 1":"Վերնագիր 1","Заголовок 2":"Վերնագիր 2","Заголовок 3":"Վերնագիր 3","Шрифт":"Տառատեսակ","Размер шрифта":"Տառաչափ","По левому краю":"Ձախ հավասարեցում","По центру":"Կենտրոնում","По правому краю":"Աջ հավասարեցում","По ширине":"Երկու եզրերով հավասարեցում",
+ "Маркированный список":"Նշաններով ցանկ","Нумерованный список":"Համարակալված ցանկ","• Список":"• Ցանկ","1. Список":"1. Ցանկ","＋ Таблица":"＋ Աղյուսակ","＋ Изображение":"＋ Պատկեր","Разрыв страницы":"Էջի ընդմիջում","Линия":"Գիծ","Очистить формат":"Մաքրել ձևաչափը",
+ "Верхний колонтитул":"Վերին էջագլուխ","Нижний колонтитул":"Ստորին էջագլուխ","0 слов":"0 բառ","A4 · армянский текст · локальное сохранение":"A4 · հայերեն տեքստ · տեղային պահպանում","Очистить документ":"Մաքրել փաստաթուղթը",
+ "Импорт DOCX выполняется прямо в браузере. После редактирования документ можно сохранить в Docturn как HTML или распечатать в PDF. При сложном форматировании исходного DOCX расположение отдельных элементов может измениться; оригинальный файл при этом не перезаписывается.":"DOCX ֆայլը ներմուծվում է անմիջապես դիտարկիչում։ Խմբագրումից հետո փաստաթուղթը կարելի է պահպանել Docturn-ում որպես HTML կամ տպել PDF ձևաչափով։ Բարդ ձևաչափումը կարող է փոխվել, իսկ բնօրինակ ֆայլը չի վերագրվում։",
+ "Вставить документ":"Տեղադրել փաստաթուղթ","Открыть в редакторе":"Բացել խմբագրիչում","Шаблоны не найдены":"Ձևանմուշներ չեն գտնվել","Общее заявление":"Ընդհանուր դիմում","Заявление на отпуск":"Արձակուրդի դիմում","Заявление об увольнении":"Աշխատանքից ազատման դիմում","Заявление в муниципалитет":"Դիմում համայնքապետարանին","Жалоба / обращение":"Բողոք / դիմում","Трудовой договор":"Աշխատանքային պայմանագիր","Договор аренды недвижимости":"Անշարժ գույքի վարձակալության պայմանագիր","Договор оказания услуг":"Ծառայությունների մատուցման պայմանագիր","Акт приёма-передачи":"Հանձնման-ընդունման ակտ","Доверенность":"Լիազորագիր",
+ "Уменьшить масштаб":"Փոքրացնել","Увеличить масштаб":"Մեծացնել","Сбросить масштаб":"Վերականգնել չափը"
+});
+const originalTextNodes=new WeakMap(), originalAttributes=new WeakMap();
+let activeLanguage='ru';
+Object.assign(uiTranslations.en, {"Выбрать файл":"Choose file","Добавить аватар":"Add avatar","Изменить или удалить аватар":"Change or remove avatar","Изменить":"Change"});
+Object.assign(uiTranslations.hy, {"Выбрать файл":"Ընտրել ֆայլ","Добавить аватар":"Ավելացնել ավատար","Изменить или удалить аватар":"Փոխել կամ հեռացնել ավատարը","Изменить":"Փոխել"});
+Object.assign(uiTranslations.en, {"Название документа":"Document title","Дата добавления":"Date added","Изменить":"Edit"});
+Object.assign(uiTranslations.hy, {"Название документа":"Փաստաթղթի անվանումը","Дата добавления":"Ավելացման ամսաթիվ"});
+Object.assign(uiTranslations.en, {
+ "Все напоминания →":"All reminders →","Выбрать документ":"Choose document","Жирный":"Bold","Курсив":"Italic","Подчёркнутый":"Underline","Зачёркнутый":"Strikethrough",
+ "Отменить":"Undo","Повторить":"Redo","Увеличить отступ":"Increase indent","Уменьшить отступ":"Decrease indent","Категория":"Category",
+ "Найти документы":"Find documents","Поиск документов":"Search documents","Поиск шаблона":"Search templates",
+ "Сбросить масштаб":"Reset zoom","Увеличить масштаб":"Zoom in","Уменьшить масштаб":"Zoom out","Например, Паспорт":"For example, Passport",
+ "Обновляем…":"Updating…","Шаблоны не найдены.":"No templates found."
+});
+Object.assign(uiTranslations.hy, {
+ "Все напоминания →":"Բոլոր հիշեցումները →","Выбрать документ":"Ընտրել փաստաթուղթ","Жирный":"Թավ","Курсив":"Շեղ","Подчёркнутый":"Ընդգծված","Зачёркнутый":"Գծված",
+ "Отменить":"Հետարկել","Повторить":"Կրկնել","Увеличить отступ":"Մեծացնել նահանջը","Уменьшить отступ":"Փոքրացնել նահանջը","Категория":"Կատեգորիա",
+ "Найти документы":"Որոնել փաստաթղթեր","Поиск документов":"Փաստաթղթերի որոնում","Поиск шаблона":"Ձևանմուշի որոնում",
+ "Например, Паспорт":"Օրինակ՝ Անձնագիր","Обновляем…":"Թարմացվում է…","Шаблоны не найдены.":"Ձևանմուշներ չեն գտնվել։",
+ "Юридическое примечание: шаблоны являются общими рабочими примерами и сами по себе не гарантируют соответствие законодательству. Перед подписанием или подачей в государственный орган проверьте действующие требования и при необходимости проконсультируйтесь с юристом.":"Իրավական ծանոթագրություն. ձևանմուշները ընդհանուր աշխատանքային օրինակներ են և ինքնին չեն երաշխավորում օրենսդրությանը համապատասխանությունը։ Նախքան ստորագրելը կամ պետական մարմին ներկայացնելը ստուգեք գործող պահանջները և անհրաժեշտության դեպքում դիմեք իրավաբանի։"
+});
+Object.assign(uiTranslations.en, {"Открыть":"Open","Скачать":"Download","Удалить":"Delete"});
+Object.assign(uiTranslations.hy, {"Открыть":"Բացել","Скачать":"Ներբեռնել","Удалить":"Ջնջել"});
+function translateTextNode(node){
+ if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);
+ const original=originalTextNodes.get(node),key=original.trim(),translated=(uiTranslations[activeLanguage]||{})[key];
+ node.nodeValue=translated?original.replace(key,translated):original;
+}
+function translateAttributes(root){
+ const dict=uiTranslations[activeLanguage]||{};
+ const nodes=[];
+ if(root.nodeType===Node.ELEMENT_NODE && root.matches?.('[placeholder],[title],[aria-label]'))nodes.push(root);
+ root.querySelectorAll?.('[placeholder],[title],[aria-label]').forEach(el=>nodes.push(el));
+ nodes.forEach(el=>{
+  if(!originalAttributes.has(el))originalAttributes.set(el,{});
+  const saved=originalAttributes.get(el);
+  ['placeholder','title','aria-label'].forEach(attr=>{
+   if(!el.hasAttribute(attr)&&!(attr in saved))return;
+   if(!(attr in saved))saved[attr]=el.getAttribute(attr);
+   const original=saved[attr];
+   if(original!==null)el.setAttribute(attr,dict[original]||original);
+  });
+ });
+}
+function applyLanguage(lang){
+ activeLanguage=lang;
+ const dict=uiTranslations[lang]||{};
+ document.documentElement.lang=lang;document.title=({ru:'Docturn — Документы и редактор',en:'Docturn — Documents and editor',hy:'Docturn — Փաստաթղթեր և խմբագրիչ'})[lang]||document.title;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(translateTextNode);
+ translateAttributes(document.body);
+ localStorage.setItem('docturnLanguage',lang);
+ if($('languageSelect')&&$('languageSelect').value!==lang)$('languageSelect').value=lang;
+ if(typeof refreshAvatarTrigger==='function')refreshAvatarTrigger();
+ renderTemplateCatalog();
+ updateEditorCount();
+}
+const languageObserver=new MutationObserver(records=>{
+ for(const record of records){
+  for(const node of record.addedNodes){
+   if(node.nodeType===Node.ELEMENT_NODE){
+    const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode())translateTextNode(walker.currentNode);
+    translateAttributes(node);
+   }else if(node.nodeType===Node.TEXT_NODE)translateTextNode(node);
+  }
+ }
+});
+languageObserver.observe(document.body,{childList:true,subtree:true});
+
+function wireFilePicker(input){
+  if(!input)return;
+  const picker=input.closest('.file-picker');
+  if(!picker||input.dataset.pickerReady)return;
+  input.dataset.pickerReady='1';
+  input.addEventListener('change',()=>{
+    const file=input.files&&input.files[0];
+    const label=picker.querySelector('.file-picker-label');
+    const hint=picker.querySelector('.file-picker-hint');
+    const dict=uiTranslations[activeLanguage]||{};
+    if(file){label.textContent=file.name;if(hint)hint.textContent=dict['Файл выбран']||'Файл выбран';picker.classList.add('has-file');}
+    else{label.textContent=dict['Выбрать файл']||'Выбрать файл';if(hint)hint.textContent=dict['Нажмите, чтобы выбрать']||'Нажмите, чтобы выбрать';picker.classList.remove('has-file');}
+  });
+}
+
+function paintAvatar(){
+  const saved=localStorage.getItem('docturnAvatar');
+  ['profileAvatar','sideAvatar'].forEach(id=>{
+    const el=$(id);if(!el)return;
+    if(saved){el.innerHTML='<img alt="Avatar" src="'+saved+'">';}
+    else {const n=localStorage.getItem('docturnName')||'D';el.textContent=(n[0]||'D').toUpperCase();}
+  });
+}
+function refreshAvatarTrigger(){
+  const hasAvatar=!!localStorage.getItem('docturnAvatar');
+  const avatar=$('profileAvatar');
+  if(avatar){
+    const dict=uiTranslations[activeLanguage]||{};
+    const label=hasAvatar?(dict['Изменить или удалить аватар']||'Изменить или удалить аватар'):(dict['Добавить аватар']||'Добавить аватар');
+    avatar.setAttribute('aria-label',label);
+    avatar.setAttribute('title',label);
+  }
+}
+$('avatarFile').addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  if(!file.type.startsWith('image/')){toast('Выберите файл изображения');e.target.value='';return;}
+  if(file.size>3*1024*1024){toast('Размер изображения должен быть не более 3 МБ');e.target.value='';return;}
+  const reader=new FileReader();reader.onload=()=>{localStorage.setItem('docturnAvatar',reader.result);paintAvatar();refreshAvatarTrigger();toast('Аватар обновлён');e.target.value='';};reader.readAsDataURL(file);
+});
+function openAvatarActions(){
+  const dict=uiTranslations[activeLanguage]||{};
+  openModal('',`<div class="avatar-actions"><button type="button" class="btn" id="changeAvatarAction">${dict['Изменить']||'Изменить'}</button><button type="button" class="btn secondary" id="deleteAvatarAction">${dict['Удалить']||'Удалить'}</button></div>`);
+  $('modalTitle').textContent='';
+  $('changeAvatarAction').onclick=()=>{closeModal();$('avatarFile').click();};
+  $('deleteAvatarAction').onclick=()=>{localStorage.removeItem('docturnAvatar');$('avatarFile').value='';paintAvatar();refreshAvatarTrigger();closeModal();toast('Фото удалено');};
+}
+$('profileAvatar').addEventListener('click',()=>{
+  if(localStorage.getItem('docturnAvatar'))openAvatarActions();
+  else $('avatarFile').click();
+});
+$('languageSelect').addEventListener('change',e=>{applyLanguage(e.target.value);renderTemplateCatalog();renderHome();renderDocs();renderReminders();updateEditorCount();});
+
+async function init(){db=await openDB();docs=await getDocs();reminders=JSON.parse(localStorage.getItem('docturnReminders')||'[]');if(window.AndroidDocturn){for(const r of reminders){try{AndroidDocturn.scheduleReminder(r.id,r.title,r.note||'',r.date);}catch(err){console.warn('Native reminder restore failed:',err);}}}folders=JSON.parse(localStorage.getItem('docturnFolders')||'null')||folders;const n=localStorage.getItem('docturnName')||'';$('profileName').value=n;$('profileEmail').value=localStorage.getItem('docturnEmail')||'';$('sideName').textContent=n||'Мой профиль';$('sideAvatar').textContent=(n[0]||'D').toUpperCase();$('profileAvatar').textContent=(n[0]||'D').toUpperCase();if(!localStorage.getItem('docturnLanguageDefaultRuV1')){localStorage.setItem('docturnLanguage','ru');localStorage.setItem('docturnLanguageDefaultRuV1','1');}
+const initialLang=localStorage.getItem('docturnLanguage')||'ru';$('languageSelect').value=initialLang;paintAvatar();applyLanguage(initialLang);renderTemplateCatalog();renderAll();await notifyUpcomingReminders();}
+init().catch(err=>{console.error(err);toast('Не удалось открыть локальное хранилище');});
+window.addEventListener('focus',()=>notifyUpcomingReminders());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)notifyUpcomingReminders();});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.stat[role="button"]')){e.preventDefault();navigate(e.target.dataset.goto);}});
+ // Автообновление интерфейса без переустановки APK. Данные IndexedDB/localStorage не затрагиваются.
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  let waitingWorker = null;
+  let reloadingForUpdate = false;
+  const hadController = !!navigator.serviceWorker.controller;
+  const banner = $('updateBanner');
+  const applyButton = $('applyUpdate');
+  const showUpdate = worker => { waitingWorker = worker; banner.classList.add('show'); };
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloadingForUpdate) return;
+    reloadingForUpdate = true;
+    window.location.reload();
+  });
+
+  applyButton.addEventListener('click', () => {
+    if (waitingWorker) waitingWorker.postMessage('DOCTURN_SKIP_WAITING');
+    applyButton.disabled = true;
+    applyButton.textContent = 'Обновляем…';
+  });
+
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+      await registration.update();
+      if (registration.waiting && navigator.serviceWorker.controller) showUpdate(registration.waiting);
+      registration.addEventListener('updatefound', () => {
+        const installing = registration.installing;
+        if (!installing) return;
+        installing.addEventListener('statechange', () => {
+          if (installing.state === 'installed' && navigator.serviceWorker.controller) showUpdate(registration.waiting || installing);
+        });
+      });
+    } catch (error) {
+      console.warn('Docturn update check failed:', error);
+    }
+  });
+}
+</script>
+</body></html>
