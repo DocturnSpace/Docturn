@@ -1,4 +1,4 @@
-const CACHE = 'docturn-shell-v9';
+const CACHE = 'docturn-shell-v10';
 const CORE_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png'];
 
 self.addEventListener('install', event => {
