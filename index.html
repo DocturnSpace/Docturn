@@ -1039,14 +1039,80 @@ init().catch(err=>{console.error(err);toast('Не удалось открыть 
 window.addEventListener('focus',()=>notifyUpcomingReminders());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)notifyUpcomingReminders();});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.stat[role="button"]')){e.preventDefault();navigate(e.target.dataset.goto);}});
- // Автообновление интерфейса без переустановки APK. Данные IndexedDB/localStorage не затрагиваются.
+
+// Автообновление интерфейса без переустановки APK.
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   let waitingWorker = null;
-  let reloadingForUpdate = false;
-  const hadController = !!navigator.serviceWorker.controller;
+  let registration = null;
+  let refreshing = false;
+
   const banner = $('updateBanner');
   const applyButton = $('applyUpdate');
-  const showUpdate = worker => { waitingWorker = worker; banner.classList.add('show'); };
+
+  const showUpdate = worker => {
+    if (!worker) return;
+    waitingWorker = worker;
+    banner.classList.add('show');
+    applyButton.disabled = false;
+    applyButton.textContent = 'Обновить';
+  };
+
+  // Перезагружаем страницу после активации новой версии.
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) return;
+    refreshing = true;
+    window.location.reload();
+  });
+
+  // Применяем обновление по нажатию кнопки.
+  applyButton.addEventListener('click', () => {
+    const worker = registration?.waiting || waitingWorker;
+
+    if (!worker) {
+      applyButton.disabled = false;
+      applyButton.textContent = 'Обновить';
+      return;
+    }
+
+    applyButton.disabled = true;
+    applyButton.textContent = 'Обновляем…';
+    worker.postMessage('DOCTURN_SKIP_WAITING');
+  });
+
+  window.addEventListener('load', async () => {
+    try {
+      registration = await navigator.serviceWorker.register('./sw.js', {
+        updateViaCache: 'none'
+      });
+
+      registration.addEventListener('updatefound', () => {
+        const installing = registration.installing;
+        if (!installing) return;
+
+        installing.addEventListener('statechange', () => {
+          if (
+            installing.state === 'installed' &&
+            navigator.serviceWorker.controller
+          ) {
+            showUpdate(registration.waiting || installing);
+          }
+        });
+      });
+
+      await registration.update();
+
+      if (
+        registration.waiting &&
+        navigator.serviceWorker.controller
+      ) {
+        showUpdate(registration.waiting);
+      }
+    } catch (error) {
+      console.warn('Docturn update check failed:', error);
+    }
+  });
+}
+
 
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController || reloadingForUpdate) return;
